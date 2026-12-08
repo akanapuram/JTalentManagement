@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "2dfdc1e9-ab25-427a-a9cc-c42ff5e7ddb9",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "Job_Requisition_Related_List",
+  "id" : "d1f3cfa1-310d-4671-82f5-a32d35b6a13e",
+  "label" : "Job Requisition Related List",
+  "objectApiName" : "Job_Requisition__c",
+  "routeType" : "relatedlist-a9O",
+  "type" : "route",
+  "urlPrefix" : "job-requisition"
+}

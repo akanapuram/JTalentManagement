@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>62.0</apiVersion>
+  <isExposed>true</isExposed>
+  <masterLabel>TM Shell</masterLabel>
+  <targets>
+    <target>lightningCommunity__Page</target>
+    <target>lightningCommunity__Default</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightningCommunity__Default">
+      <property name="theme" type="String" label="Theme" description="careers or employee" default="careers"/>
+      <property name="brandLabel" type="String" label="Brand Label" default="TM Portal"/>
+      <property name="navItemsJson" type="String" label="Nav Items JSON" description="JSON array of {label, href, current} objects"/>
+      <property name="showAuthHint" type="Boolean" label="Show Auth Hint" default="false"/>
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

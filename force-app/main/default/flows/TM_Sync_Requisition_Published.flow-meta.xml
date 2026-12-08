@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Set_Published_Flag</name>
+        <label>Set Published Flag</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Published__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Is_Published_Status</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Keeps Published__c checkbox in sync with Publishing_Status__c = Published</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Is_Published_Status</name>
+        <dataType>Boolean</dataType>
+        <expression>ISPICKVAL({!$Record.Publishing_Status__c}, &quot;Published&quot;)</expression>
+    </formulas>
+    <interviewLabel>TM Sync Requisition Published {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>TM Sync Requisition Published</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Published_Flag</targetReference>
+        </connector>
+        <object>Job_Requisition__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

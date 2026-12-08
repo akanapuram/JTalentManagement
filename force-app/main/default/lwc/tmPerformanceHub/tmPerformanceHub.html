@@ -1,0 +1,75 @@
+<template>
+    <c-tm-shell
+        theme="employee"
+        brand-label="TM Employee Hub"
+        nav-items-json={navItemsJson}
+    >
+        <div class="tm-perf-hub">
+            <div class="tm-perf-hub__inner">
+                <h1 class="tm-perf-hub__page-title">Performance</h1>
+
+                <template if:true={isLoading}>
+                    <c-tm-skeleton count="3"></c-tm-skeleton>
+                </template>
+
+                <template if:true={hasError}>
+                    <c-tm-empty-state title="Couldn't load reviews" message="Please refresh the page."></c-tm-empty-state>
+                </template>
+
+                <template if:true={hasReviews}>
+                    <ul class="tm-perf-hub__review-list" role="list">
+                        <template for:each={reviews} for:item="rev">
+                            <li key={rev.id} class="tm-perf-hub__review-card">
+                                <div class="tm-perf-hub__review-header">
+                                    <div>
+                                        <h2 class="tm-perf-hub__review-title">{rev.name}</h2>
+                                        <span class="tm-perf-hub__review-period">{rev.reviewPeriod}</span>
+                                    </div>
+                                    <c-tm-status-chip status={rev.status}></c-tm-status-chip>
+                                </div>
+
+                                <!-- Manager comments (read-only display) -->
+                                <template if:true={rev.managerComments}>
+                                    <div class="tm-perf-hub__review-section">
+                                        <h3 class="tm-perf-hub__review-label">Manager Comments</h3>
+                                        <p class="tm-perf-hub__review-text">{rev.managerComments}</p>
+                                    </div>
+                                </template>
+
+                                <!-- Employee comments editable form -->
+                                <div class="tm-perf-hub__review-section">
+                                    <h3 class="tm-perf-hub__review-label">Your Comments</h3>
+                                    <form onsubmit={handleCommentSave} data-review-id={rev.id}>
+                                        <textarea
+                                            class="tm-perf-hub__textarea"
+                                            data-review-id={rev.id}
+                                            value={rev.employeeComments}
+                                            oninput={handleCommentInput}
+                                            rows="4"
+                                            placeholder="Add your self-assessment…"
+                                            aria-label="Your comments for this review"
+                                        ></textarea>
+                                        <div class="tm-perf-hub__comment-actions">
+                                            <button type="submit" class="tm-perf-hub__save-btn" data-review-id={rev.id} disabled={rev.isSaving}>
+                                                <template if:true={rev.isSaving}>Saving…</template>
+                                                <template if:false={rev.isSaving}>Save</template>
+                                            </button>
+                                            <template if:true={rev.savedMsg}>
+                                                <span class="tm-perf-hub__saved-msg" role="status" aria-live="polite">{rev.savedMsg}</span>
+                                            </template>
+                                        </div>
+                                    </form>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template if:true={showEmpty}>
+                    <c-tm-empty-state title="No reviews yet" message="Performance reviews will appear here."></c-tm-empty-state>
+                </template>
+
+            </div>
+        </div>
+    </c-tm-shell>
+</template>

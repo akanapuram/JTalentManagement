@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage_Level__c</fullName>
+    <description></description>
+    <label>Coverage Level</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+        <value>
+            <fullName>Employee</fullName>
+            <default>true</default>
+            <label>Employee</label>
+        </value>
+        <value>
+            <fullName>Employee+Spouse</fullName>
+            <default>false</default>
+            <label>Employee+Spouse</label>
+        </value>
+        <value>
+            <fullName>Employee+Children</fullName>
+            <default>false</default>
+            <label>Employee+Children</label>
+        </value>
+        <value>
+            <fullName>Family</fullName>
+            <default>false</default>
+            <label>Family</label>
+        </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

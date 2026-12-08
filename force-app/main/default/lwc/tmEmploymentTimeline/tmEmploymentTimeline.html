@@ -1,0 +1,45 @@
+<template>
+    <c-tm-shell
+        theme="employee"
+        brand-label="TM Employee Hub"
+        nav-items-json={navItemsJson}
+    >
+        <div class="tm-emp-timeline">
+            <div class="tm-emp-timeline__inner">
+                <h1 class="tm-emp-timeline__page-title">Employment History</h1>
+
+                <template if:true={isLoading}>
+                    <c-tm-skeleton count="4"></c-tm-skeleton>
+                </template>
+
+                <template if:true={hasError}>
+                    <c-tm-empty-state title="Couldn't load history" message="Please refresh the page."></c-tm-empty-state>
+                </template>
+
+                <template if:true={hasRecords}>
+                    <ol class="tm-emp-timeline__list" role="list" aria-label="Employment history timeline">
+                        <template for:each={records} for:item="rec">
+                            <li key={rec.id} class="tm-emp-timeline__item">
+                                <div class="tm-emp-timeline__marker" aria-hidden="true"></div>
+                                <div class="tm-emp-timeline__content">
+                                    <div class="tm-emp-timeline__header">
+                                        <h2 class="tm-emp-timeline__title">{rec.title}</h2>
+                                        <span class="tm-emp-timeline__dates">{rec.startDate} &ndash; {rec.endDateDisplay}</span>
+                                    </div>
+                                    <p class="tm-emp-timeline__dept">{rec.department}</p>
+                                    <template if:true={rec.notes}>
+                                        <p class="tm-emp-timeline__notes">{rec.notes}</p>
+                                    </template>
+                                </div>
+                            </li>
+                        </template>
+                    </ol>
+                </template>
+
+                <template if:true={showEmpty}>
+                    <c-tm-empty-state title="No employment history" message="Records will appear here once available."></c-tm-empty-state>
+                </template>
+            </div>
+        </div>
+    </c-tm-shell>
+</template>

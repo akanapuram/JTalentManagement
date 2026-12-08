@@ -1,0 +1,35 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "e3dcde88-180a-4d1f-b84b-62c999561351",
+  "label" : "Published Jobs",
+  "regions" : [ {
+    "id" : "5e69a40d-1cbc-45ba-a987-a9ded0d7c7f9",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "detailBasePath" : "job-opening",
+        "pageSubtitle" : "Filter by job title to find the right opening.",
+        "pageTitle" : "Published Jobs"
+      },
+      "componentName" : "c:tmRecruitmentJobBoard",
+      "id" : "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e5a3bc18-cf38-4858-b32f-578bfef8834a",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "d0176934-8a54-487b-9fa6-fa91bd340534",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "list-a9O"
+}

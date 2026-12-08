@@ -1,0 +1,61 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "c690b23d-97d5-4226-bb87-949e480a4d9f",
+  "label" : "My Job Applications",
+  "regions" : [ {
+    "id" : "294fd402-2d38-4539-bdd7-e21deb0ad776",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "enableInlineEdit" : false,
+        "filterName" : "TM_My_Applications",
+        "layout" : "FULL",
+        "pageSize" : 25,
+        "scope" : "Job_Application__c",
+        "showActionBar" : true,
+        "showChartsPanel" : false,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "6d494b63-4269-4292-b55e-ce84d423b3be",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "63399f00-9592-48f5-96a3-bcac55244799",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "b0a548cd-df3f-4029-9aff-02c10029bd2a",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "Your job applications",
+        "title" : "My Job Applications"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "2ec3b243-b861-4300-b781-0c7254684f9b",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "886a91b0-317e-4446-bd06-6feee0cdcd69",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-tm-applications"
+}

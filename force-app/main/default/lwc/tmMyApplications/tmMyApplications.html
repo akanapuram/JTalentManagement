@@ -1,0 +1,38 @@
+<template>
+    <c-tm-shell theme="careers" brand-label="TM Careers" nav-items-json={navItemsJson}>
+        <div class="tm-page">
+            <h1 class="tm-page__title">My applications</h1>
+            <p class="tm-page__sub">Track progress and respond to offers.</p>
+            <template if:true={isLoading}><c-tm-skeleton count="3"></c-tm-skeleton></template>
+            <template if:true={errorMessage}><c-tm-empty-state title="Sign in required" message={errorMessage}></c-tm-empty-state></template>
+            <template if:true={hasOffers}>
+                <h2 class="tm-page__title" style="font-size:1.25rem">Offers awaiting your decision</h2>
+                <ul class="tm-list">
+                    <template for:each={offers} for:item="offer">
+                        <li key={offer.id} class="tm-row">
+                            <div>
+                                <div style="font-weight:600">{offer.proposedTitle}</div>
+                                <div class="tm-meta">{offer.jobName}</div>
+                            </div>
+                            <a class="tm-link" href={offer.href}>Review offer →</a>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template if:true={hasApps}>
+                <ul class="tm-list" style="margin-top:1.5rem">
+                    <template for:each={apps} for:item="app">
+                        <li key={app.id} class="tm-row">
+                            <div>
+                                <a class="tm-link" href={app.href}>{app.jobName}</a>
+                                <div class="tm-meta">Submitted {app.submittedDate} · {app.source}</div>
+                            </div>
+                            <c-tm-status-chip status={app.status}></c-tm-status-chip>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template if:true={showEmpty}><c-tm-empty-state title="No applications yet" message="Browse open roles and apply when you find a fit."></c-tm-empty-state></template>
+        </div>
+    </c-tm-shell>
+</template>

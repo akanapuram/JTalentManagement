@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Offer__c$Name</field>
+    </columns>
+    <columns>
+        <field>Offer__c$Job_Application__c</field>
+    </columns>
+    <columns>
+        <field>Offer__c$Proposed_Title__c</field>
+    </columns>
+    <columns>
+        <field>Offer__c$Proposed_Compensation__c</field>
+    </columns>
+    <columns>
+        <field>Offer__c$Start_Date__c</field>
+    </columns>
+    <columns>
+        <field>Offer__c$CreatedDate</field>
+    </columns>
+    <description>Offers grouped by Status (CRT TM_Offers__c)</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Offer__c$Status__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>TM Offers by Status</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>TM_Offers__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Offer__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

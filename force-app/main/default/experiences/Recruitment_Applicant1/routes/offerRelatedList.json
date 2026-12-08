@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "466da699-27ee-49f2-b6b0-b97f25373f94",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "Offer_Related_List",
+  "id" : "be2a53f2-c62b-44f1-b562-8380dba6fd8f",
+  "label" : "Offer Related List",
+  "objectApiName" : "Offer__c",
+  "routeType" : "relatedlist-a9P",
+  "type" : "route",
+  "urlPrefix" : "offer"
+}

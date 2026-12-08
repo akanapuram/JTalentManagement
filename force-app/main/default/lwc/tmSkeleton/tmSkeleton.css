@@ -1,0 +1,53 @@
+:host {
+    display: block;
+}
+
+.tm-skeleton {
+    padding: 1rem 0;
+}
+
+.tm-skeleton__group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tm-skeleton__bar {
+    border-radius: 4px;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 28, 46, 0.07) 25%,
+        rgba(15, 28, 46, 0.12) 50%,
+        rgba(15, 28, 46, 0.07) 75%
+    );
+    background-size: 200% 100%;
+    animation: tm-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.tm-skeleton__bar--title {
+    height: 1.25rem;
+    width: 55%;
+}
+
+.tm-skeleton__bar--body {
+    height: 0.875rem;
+    width: 90%;
+}
+
+.tm-skeleton__bar--short {
+    height: 0.875rem;
+    width: 40%;
+}
+
+@keyframes tm-skeleton-shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tm-skeleton__bar {
+        animation: none;
+        background: rgba(15, 28, 46, 0.09);
+    }
+}

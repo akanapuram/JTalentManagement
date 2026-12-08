@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "548a28fb-52c7-49eb-9c2a-682204ef7853",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "Offer_Detail",
+  "id" : "1db4978d-031c-4b32-afe0-264e1fe7859d",
+  "label" : "Offer Detail",
+  "objectApiName" : "Offer__c",
+  "routeType" : "detail-a9P",
+  "type" : "route",
+  "urlPrefix" : "offer"
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Job_Application__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Applications with related offers</description>
+    <join>
+        <outerJoin>false</outerJoin>
+        <relationship>Offers__r</relationship>
+    </join>
+    <label>TM Applications with Offers</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Job_Application__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status__c</field>
+            <table>Job_Application__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Applicant__c</field>
+            <table>Job_Application__c</table>
+        </columns>
+        <masterLabel>Job Applications</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Job_Application__c.Offers__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Proposed_Title__c</field>
+            <table>Job_Application__c.Offers__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Proposed_Compensation__c</field>
+            <table>Job_Application__c.Offers__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Start_Date__c</field>
+            <table>Job_Application__c.Offers__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status__c</field>
+            <table>Job_Application__c.Offers__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Job_Application__c.Offers__r</table>
+        </columns>
+        <masterLabel>Offers</masterLabel>
+    </sections>
+</ReportType>

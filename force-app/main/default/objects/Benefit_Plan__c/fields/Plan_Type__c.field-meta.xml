@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plan_Type__c</fullName>
+    <description></description>
+    <label>Plan Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+        <value>
+            <fullName>Medical</fullName>
+            <default>true</default>
+            <label>Medical</label>
+        </value>
+        <value>
+            <fullName>Dental</fullName>
+            <default>false</default>
+            <label>Dental</label>
+        </value>
+        <value>
+            <fullName>Vision</fullName>
+            <default>false</default>
+            <label>Vision</label>
+        </value>
+        <value>
+            <fullName>Retirement</fullName>
+            <default>false</default>
+            <label>Retirement</label>
+        </value>
+        <value>
+            <fullName>Life</fullName>
+            <default>false</default>
+            <label>Life</label>
+        </value>
+        <value>
+            <fullName>Other</fullName>
+            <default>false</default>
+            <label>Other</label>
+        </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

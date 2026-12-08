@@ -1,0 +1,15 @@
+<template>
+    <div class="tm-empty-state" role="status">
+        <div class="tm-empty-state__illustration" aria-hidden="true">
+            <svg class="tm-empty-state__svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <rect x="10" y="10" width="60" height="8" rx="4" fill="currentColor" opacity="0.12"/>
+                <rect x="10" y="26" width="45" height="8" rx="4" fill="currentColor" opacity="0.08"/>
+                <rect x="10" y="42" width="52" height="8" rx="4" fill="currentColor" opacity="0.06"/>
+                <circle cx="40" cy="68" r="6" fill="currentColor" opacity="0.15"/>
+            </svg>
+        </div>
+        <h3 class="tm-empty-state__title">{title}</h3>
+        <p class="tm-empty-state__message">{message}</p>
+        <slot></slot>
+    </div>
+</template>

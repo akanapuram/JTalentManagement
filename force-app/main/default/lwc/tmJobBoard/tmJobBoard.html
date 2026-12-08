@@ -1,0 +1,111 @@
+<template>
+    <c-tm-shell
+        theme="careers"
+        brand-label="TM Careers"
+        nav-items-json={navItemsJson}
+    >
+        <div class="tm-job-board">
+            <div class="tm-job-board__inner">
+
+                <!-- Page heading -->
+                <header class="tm-job-board__page-header">
+                    <h1 class="tm-job-board__page-title">Open Roles</h1>
+                    <p class="tm-job-board__page-sub">Find your next opportunity.</p>
+                </header>
+
+                <!-- Filters -->
+                <form class="tm-job-board__filters" role="search" aria-label="Filter jobs" onsubmit={handleSearchSubmit}>
+                    <div class="tm-job-board__search-wrap">
+                        <label for="tm-job-search" class="tm-job-board__label">Search</label>
+                        <input
+                            id="tm-job-search"
+                            type="search"
+                            class="tm-job-board__input"
+                            placeholder="Job title or keyword…"
+                            value={searchKey}
+                            oninput={handleSearchInput}
+                            aria-label="Search jobs by keyword"
+                        />
+                    </div>
+                    <div class="tm-job-board__filter-wrap">
+                        <label for="tm-dept-filter" class="tm-job-board__label">Department</label>
+                        <input
+                            id="tm-dept-filter"
+                            type="text"
+                            class="tm-job-board__input"
+                            placeholder="Any department…"
+                            value={department}
+                            oninput={handleDeptInput}
+                        />
+                    </div>
+                    <div class="tm-job-board__filter-wrap">
+                        <label for="tm-loc-filter" class="tm-job-board__label">Location</label>
+                        <input
+                            id="tm-loc-filter"
+                            type="text"
+                            class="tm-job-board__input"
+                            placeholder="Any location…"
+                            value={location}
+                            oninput={handleLocInput}
+                        />
+                    </div>
+                    <button type="submit" class="tm-job-board__search-btn">Search</button>
+                </form>
+
+                <!-- Results area -->
+                <div aria-live="polite" aria-atomic="true" class="tm-job-board__results-status">
+                    <template if:true={isLoading}>
+                        <span class="slds-assistive-text">Loading jobs…</span>
+                    </template>
+                    <template if:true={hasResults}>
+                        <span class="slds-assistive-text">{jobs.length} jobs found</span>
+                    </template>
+                </div>
+
+                <template if:true={isLoading}>
+                    <c-tm-skeleton count="5"></c-tm-skeleton>
+                </template>
+
+                <template if:true={hasError}>
+                    <c-tm-empty-state
+                        title="Couldn't load jobs"
+                        message="Please try again."
+                    ></c-tm-empty-state>
+                </template>
+
+                <template if:true={hasResults}>
+                    <ul class="tm-job-board__list" role="list">
+                        <template for:each={jobs} for:item="job">
+                            <li key={job.id} class="tm-job-board__row">
+                                <div class="tm-job-board__row-main">
+                                    <a href={job.detailHref} class="tm-job-board__job-title">{job.name}</a>
+                                    <div class="tm-job-board__job-meta">
+                                        <span class="tm-job-board__pill">{job.department}</span>
+                                        <span class="tm-job-board__pill">{job.location}</span>
+                                        <span class="tm-job-board__pill">{job.employmentType}</span>
+                                    </div>
+                                </div>
+                                <div class="tm-job-board__row-aside">
+                                    <span class="tm-job-board__close-date">
+                                        Closes {job.closeDate}
+                                    </span>
+                                    <a href={job.detailHref} class="tm-job-board__detail-link" aria-label={job.viewLabel}>
+                                        View &rarr;
+                                    </a>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template if:true={showEmpty}>
+                    <c-tm-empty-state
+                        title="No jobs match your search"
+                        message="Try adjusting your filters or check back later."
+                    ></c-tm-empty-state>
+                </template>
+
+            </div>
+        </div>
+    </c-tm-shell>
+</template>

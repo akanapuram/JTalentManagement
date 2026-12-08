@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TM_Extended_Requires_Permission</fullName>
+    <active>true</active>
+    <description>Only users with TM Extend Offers may set Status to Extended (Approve Offer flow)</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(Status__c),
+  ISPICKVAL(Status__c, &quot;Extended&quot;),
+  NOT($Permission.TM_Extend_Offers)
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Offers can only be Extended by an approver using the Approve Offer action.</errorMessage>
+</ValidationRule>

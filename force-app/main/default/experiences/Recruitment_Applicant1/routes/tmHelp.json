@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "1e4ad571-5c21-4a93-8403-9470b15f519e",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "TM_Help",
+  "id" : "0b1fb8c4-9a59-4b76-8379-e7c512f6b7c6",
+  "label" : "Help",
+  "pageAccess" : "Public",
+  "routeType" : "custom-tm-help",
+  "type" : "route",
+  "urlPrefix" : "tm-help"
+}

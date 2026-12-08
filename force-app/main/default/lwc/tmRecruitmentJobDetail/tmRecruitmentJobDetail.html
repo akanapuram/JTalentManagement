@@ -1,0 +1,389 @@
+<template>
+    <section class="tm-rjd" aria-labelledby="tm-rjd-heading">
+        <p class="tm-rjd__back">
+            <a href={boardHref} class="tm-rjd__back-link">← Back to Published Jobs</a>
+        </p>
+
+        <template if:true={isLoading}>
+            <ul class="tm-rjd__skeleton-list" aria-hidden="true">
+                <li class="tm-rjd__skeleton tm-rjd__skeleton--title"></li>
+                <li class="tm-rjd__skeleton"></li>
+                <li class="tm-rjd__skeleton tm-rjd__skeleton--body"></li>
+            </ul>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="tm-rjd__empty" role="status">
+                <p class="tm-rjd__empty-title">Job unavailable</p>
+                <p class="tm-rjd__empty-msg">{errorMessage}</p>
+                <a href={boardHref} class="tm-rjd__back-link">Return to job board</a>
+            </div>
+        </template>
+
+        <template if:true={hasJob}>
+            <header class="tm-rjd__header">
+                <template if:true={metaLine}>
+                    <p class="tm-rjd__meta">{metaLine}</p>
+                </template>
+                <h1 id="tm-rjd-heading" class="tm-rjd__title">{displayTitle}</h1>
+                <template if:true={closeLabel}>
+                    <p class="tm-rjd__close">{closeLabel}</p>
+                </template>
+            </header>
+
+            <section class="tm-rjd__facts" aria-label="Job details">
+                <div class="tm-rjd__fact">
+                    <span class="tm-rjd__fact-label">Position code</span>
+                    <span class="tm-rjd__fact-value">{positionCode}</span>
+                </div>
+                <div class="tm-rjd__fact">
+                    <span class="tm-rjd__fact-label">Salary range</span>
+                    <span class="tm-rjd__fact-value">{salaryRange}</span>
+                </div>
+                <div class="tm-rjd__fact">
+                    <span class="tm-rjd__fact-label">Hiring manager</span>
+                    <span class="tm-rjd__fact-value">{hiringManager}</span>
+                </div>
+            </section>
+
+            <article class="tm-rjd__panel tm-rjd__panel--about">
+                <header class="tm-rjd__panel-head">
+                    <p class="tm-rjd__panel-kicker">Role overview</p>
+                    <h2 class="tm-rjd__panel-title">About this role</h2>
+                </header>
+                <template if:true={job.description}>
+                    <div class="tm-rjd__description-wrap">
+                        <p class="tm-rjd__description">{job.description}</p>
+                    </div>
+                </template>
+                <template if:false={job.description}>
+                    <div class="tm-rjd__description-wrap tm-rjd__description-wrap--empty">
+                        <p class="tm-rjd__description tm-rjd__description--muted">
+                            No description has been published for this role yet.
+                        </p>
+                    </div>
+                </template>
+            </article>
+
+            <section class="tm-rjd__apply" aria-label="Apply">
+                <template if:true={isGuestUser}>
+                    <div class="tm-rjd__apply-intro">
+                        <div class="tm-rjd__apply-intro-copy">
+                            <p class="tm-rjd__panel-kicker">Next step</p>
+                            <h2 class="tm-rjd__panel-title">Apply for this role</h2>
+                            <p class="tm-rjd__apply-msg">
+                                Sign in or register to submit an application.
+                            </p>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={showApplyStart}>
+                    <div class="tm-rjd__apply-intro">
+                        <div class="tm-rjd__apply-intro-copy">
+                            <p class="tm-rjd__panel-kicker">Next step</p>
+                            <h2 class="tm-rjd__panel-title">Apply for this role</h2>
+                            <p class="tm-rjd__apply-msg">
+                                Four short steps for <strong>{displayTitle}</strong>: resume,
+                                cover letter, citizenship, then review.
+                            </p>
+                        </div>
+                        <div class="tm-rjd__apply-intro-action">
+                            <button type="button" class="tm-rjd__apply-btn" onclick={startWizard}>
+                                Start application
+                            </button>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={showWizard}>
+                    <header class="tm-rjd__wizard-head">
+                        <div>
+                            <p class="tm-rjd__wizard-kicker">Application</p>
+                            <h2 class="tm-rjd__wizard-title">{stepTitle}</h2>
+                            <p class="tm-rjd__wizard-sub">{stepSubtitle}</p>
+                        </div>
+                        <p class="tm-rjd__wizard-count" aria-live="polite">
+                            Step {step} of 4
+                        </p>
+                    </header>
+
+                    <div class="tm-rjd__progress" aria-hidden="true">
+                        <div class="tm-rjd__progress-track">
+                            <div class="tm-rjd__progress-fill" style={progressStyle}></div>
+                        </div>
+                        <ol class="tm-rjd__stepper">
+                            <li class={step1Class}>
+                                <span class="tm-rjd__step-index">1</span>
+                                <span class="tm-rjd__step-label">Resume</span>
+                            </li>
+                            <li class={step2Class}>
+                                <span class="tm-rjd__step-index">2</span>
+                                <span class="tm-rjd__step-label">Cover letter</span>
+                            </li>
+                            <li class={step3Class}>
+                                <span class="tm-rjd__step-index">3</span>
+                                <span class="tm-rjd__step-label">Citizenship</span>
+                            </li>
+                            <li class={step4Class}>
+                                <span class="tm-rjd__step-index">4</span>
+                                <span class="tm-rjd__step-label">Review</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <template if:true={applyError}>
+                        <p class="tm-rjd__apply-error" role="alert">{applyError}</p>
+                    </template>
+
+                    <div class="tm-rjd__step-panel">
+                        <template if:true={isStep1}>
+                            <div class="tm-rjd__field">
+                                <label class="tm-rjd__label" for="tm-resume">Resume file</label>
+                                <p class="tm-rjd__hint">
+                                    Upload a PDF, DOC, or DOCX up to 2&nbsp;MB.
+                                </p>
+
+                                <template if:false={hasResume}>
+                                    <label
+                                        class={dropzoneClass}
+                                        for="tm-resume"
+                                        ondragover={handleDragOver}
+                                        ondragleave={handleDragLeave}
+                                        ondrop={handleDrop}
+                                    >
+                                        <span class="tm-rjd__drop-icon" aria-hidden="true">↑</span>
+                                        <span class="tm-rjd__drop-title">
+                                            Drag and drop your resume here
+                                        </span>
+                                        <span class="tm-rjd__drop-sub">
+                                            or <span class="tm-rjd__drop-browse">browse files</span>
+                                        </span>
+                                        <input
+                                            id="tm-resume"
+                                            class="tm-rjd__file-input"
+                                            type="file"
+                                            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                            onchange={handleResumeChange}
+                                        />
+                                    </label>
+                                </template>
+
+                                <template if:true={hasResume}>
+                                    <div class="tm-rjd__file-card" role="status">
+                                        <div class="tm-rjd__file-card-icon" aria-hidden="true"></div>
+                                        <div class="tm-rjd__file-card-body">
+                                            <p class="tm-rjd__file-card-name">{resumeFileName}</p>
+                                            <p class="tm-rjd__file-card-meta">{resumeFileMeta}</p>
+                                        </div>
+                                        <div class="tm-rjd__file-card-actions">
+                                            <label class="tm-rjd__text-btn" for="tm-resume-replace">
+                                                Replace
+                                                <input
+                                                    id="tm-resume-replace"
+                                                    class="tm-rjd__file-input"
+                                                    type="file"
+                                                    accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                                    onchange={handleResumeChange}
+                                                />
+                                            </label>
+                                            <button
+                                                type="button"
+                                                class="tm-rjd__text-btn tm-rjd__text-btn--danger"
+                                                onclick={clearResume}
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:true={isStep2}>
+                            <div class="tm-rjd__field">
+                                <div class="tm-rjd__label-row">
+                                    <label class="tm-rjd__label" for="tm-cover">Cover letter</label>
+                                    <span class="tm-rjd__char-count">{coverLetterCount}</span>
+                                </div>
+                                <p class="tm-rjd__hint">
+                                    Share why you are a strong fit for this position.
+                                </p>
+                                <textarea
+                                    id="tm-cover"
+                                    class="tm-rjd__textarea"
+                                    rows="10"
+                                    maxlength="32000"
+                                    placeholder="Write a brief cover letter…"
+                                    oninput={handleCoverLetter}
+                                >{coverLetter}</textarea>
+                            </div>
+                        </template>
+
+                        <template if:true={isStep3}>
+                            <fieldset class="tm-rjd__field tm-rjd__fieldset">
+                                <legend class="tm-rjd__label">Are you a US citizen?</legend>
+                                <p class="tm-rjd__hint">Select one option to continue.</p>
+                                <div class="tm-rjd__choice-grid" role="radiogroup" aria-label="US citizenship">
+                                    <label class={citizenYesClass}>
+                                        <input
+                                            class="tm-rjd__choice-input"
+                                            type="radio"
+                                            name="usCitizen"
+                                            value="Yes"
+                                            checked={isCitizenYes}
+                                            onchange={handleCitizenChange}
+                                        />
+                                        <span class="tm-rjd__choice-copy">
+                                            <span class="tm-rjd__choice-title">Yes</span>
+                                            <span class="tm-rjd__choice-sub">I am a US citizen</span>
+                                        </span>
+                                    </label>
+                                    <label class={citizenNoClass}>
+                                        <input
+                                            class="tm-rjd__choice-input"
+                                            type="radio"
+                                            name="usCitizen"
+                                            value="No"
+                                            checked={isCitizenNo}
+                                            onchange={handleCitizenChange}
+                                        />
+                                        <span class="tm-rjd__choice-copy">
+                                            <span class="tm-rjd__choice-title">No</span>
+                                            <span class="tm-rjd__choice-sub">I am not a US citizen</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </template>
+
+                        <template if:true={isStep4}>
+                            <div class="tm-rjd__review">
+                                <div class="tm-rjd__review-item">
+                                    <div class="tm-rjd__review-top">
+                                        <h3 class="tm-rjd__review-label">Resume</h3>
+                                        <button
+                                            type="button"
+                                            class="tm-rjd__text-btn"
+                                            data-step="1"
+                                            onclick={jumpToStep}
+                                        >
+                                            Edit
+                                        </button>
+                                    </div>
+                                    <div class="tm-rjd__file-card tm-rjd__file-card--compact">
+                                        <div class="tm-rjd__file-card-icon" aria-hidden="true"></div>
+                                        <div class="tm-rjd__file-card-body">
+                                            <p class="tm-rjd__file-card-name">{resumeFileName}</p>
+                                            <p class="tm-rjd__file-card-meta">{resumeFileMeta}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tm-rjd__review-item">
+                                    <div class="tm-rjd__review-top">
+                                        <h3 class="tm-rjd__review-label">Cover letter</h3>
+                                        <button
+                                            type="button"
+                                            class="tm-rjd__text-btn"
+                                            data-step="2"
+                                            onclick={jumpToStep}
+                                        >
+                                            Edit
+                                        </button>
+                                    </div>
+                                    <p class="tm-rjd__review-letter">{coverLetter}</p>
+                                </div>
+
+                                <div class="tm-rjd__review-item">
+                                    <div class="tm-rjd__review-top">
+                                        <h3 class="tm-rjd__review-label">US citizen</h3>
+                                        <button
+                                            type="button"
+                                            class="tm-rjd__text-btn"
+                                            data-step="3"
+                                            onclick={jumpToStep}
+                                        >
+                                            Edit
+                                        </button>
+                                    </div>
+                                    <p class="tm-rjd__review-value">{usCitizen}</p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <footer class="tm-rjd__actions">
+                        <template if:true={isStep1}>
+                            <button
+                                type="button"
+                                class="tm-rjd__apply-btn tm-rjd__apply-btn--ghost"
+                                onclick={cancelWizard}
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                class="tm-rjd__apply-btn"
+                                onclick={goNext}
+                                disabled={disableStep1Next}
+                            >
+                                Continue
+                            </button>
+                        </template>
+                        <template if:true={showMidActions}>
+                            <button
+                                type="button"
+                                class="tm-rjd__apply-btn tm-rjd__apply-btn--ghost"
+                                onclick={goBack}
+                            >
+                                Back
+                            </button>
+                            <button
+                                type="button"
+                                class="tm-rjd__apply-btn"
+                                onclick={goNext}
+                                disabled={disableMidNext}
+                            >
+                                Continue
+                            </button>
+                        </template>
+                        <template if:true={isStep4}>
+                            <button
+                                type="button"
+                                class="tm-rjd__apply-btn tm-rjd__apply-btn--ghost"
+                                onclick={goBack}
+                                disabled={isSubmitting}
+                            >
+                                Back
+                            </button>
+                            <button
+                                type="button"
+                                class="tm-rjd__apply-btn"
+                                onclick={handleApply}
+                                disabled={isSubmitting}
+                            >
+                                <template if:true={isSubmitting}>Submitting…</template>
+                                <template if:false={isSubmitting}>Submit application</template>
+                            </button>
+                        </template>
+                    </footer>
+                </template>
+
+                <template if:true={showApplySuccess}>
+                    <div class="tm-rjd__success" role="status">
+                        <p class="tm-rjd__success-kicker">Submitted</p>
+                        <h2 class="tm-rjd__success-title">Your application is in</h2>
+                        <p class="tm-rjd__success-msg">
+                            We received your materials for <strong>{displayTitle}</strong>.
+                            You can track status anytime from My Applications.
+                        </p>
+                        <a href={applicationsHref} class="tm-rjd__apply-btn">
+                            View my applications
+                        </a>
+                    </div>
+                </template>
+            </section>
+        </template>
+    </section>
+</template>

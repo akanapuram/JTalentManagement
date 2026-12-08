@@ -1,0 +1,47 @@
+<template>
+    <c-tm-shell
+        theme="careers"
+        brand-label="TM Careers"
+        nav-items-json={navItemsJson}
+    >
+        <div class="tm-help-center">
+            <div class="tm-help-center__inner">
+
+                <header class="tm-help-center__page-header">
+                    <h1 class="tm-help-center__page-title">Help Center</h1>
+                    <p class="tm-help-center__page-sub">Answers, guides, and resources.</p>
+                </header>
+
+                <template if:true={isLoading}>
+                    <c-tm-skeleton count="6"></c-tm-skeleton>
+                </template>
+
+                <template if:true={hasError}>
+                    <c-tm-empty-state title="Couldn't load articles" message="Please try again later."></c-tm-empty-state>
+                </template>
+
+                <template if:true={hasArticles}>
+                    <ul class="tm-help-center__grid" role="list">
+                        <template for:each={articles} for:item="article">
+                            <li key={article.id} class="tm-help-center__card">
+                                <a href={article.articleHref} class="tm-help-center__card-link">
+                                    <h2 class="tm-help-center__card-title">{article.title}</h2>
+                                    <p class="tm-help-center__card-summary">{article.summary}</p>
+                                    <span class="tm-help-center__card-read-more" aria-hidden="true">Read article &rarr;</span>
+                                </a>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template if:true={showEmpty}>
+                    <c-tm-empty-state
+                        title="No articles yet"
+                        message="Content is on the way. Check back soon."
+                    ></c-tm-empty-state>
+                </template>
+
+            </div>
+        </div>
+    </c-tm-shell>
+</template>

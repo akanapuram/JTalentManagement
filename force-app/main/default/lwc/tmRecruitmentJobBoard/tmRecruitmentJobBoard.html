@@ -1,0 +1,88 @@
+<template>
+    <section class="tm-rjb" aria-labelledby="tm-rjb-heading">
+        <header class="tm-rjb__header">
+            <h1 id="tm-rjb-heading" class="tm-rjb__title">{pageTitle}</h1>
+            <p class="tm-rjb__subtitle">{pageSubtitle}</p>
+        </header>
+
+        <div class="tm-rjb__toolbar" role="search">
+            <label for="tm-recruitment-job-title" class="tm-rjb__label">Filter by job title</label>
+            <div class="tm-rjb__search-row">
+                <input
+                    id="tm-recruitment-job-title"
+                    class="tm-rjb__input"
+                    type="search"
+                    placeholder="e.g. Software Engineer II"
+                    aria-controls="tm-rjb-results"
+                    aria-describedby="tm-rjb-count"
+                    oninput={handleNameInput}
+                />
+                <template if:true={hasActiveFilter}>
+                    <button type="button" class="tm-rjb__clear" onclick={handleClear}>
+                        Clear
+                    </button>
+                </template>
+            </div>
+            <p id="tm-rjb-count" class="tm-rjb__count" aria-live="polite">
+                <template if:true={isLoading}>Loading jobs…</template>
+                <template if:false={isLoading}>
+                    <template if:false={hasError}>{resultCountLabel}</template>
+                </template>
+            </p>
+        </div>
+
+        <div id="tm-rjb-results" class="tm-rjb__results">
+            <template if:true={isLoading}>
+                <ul class="tm-rjb__skeleton-list" aria-hidden="true">
+                    <li class="tm-rjb__skeleton"></li>
+                    <li class="tm-rjb__skeleton"></li>
+                    <li class="tm-rjb__skeleton"></li>
+                </ul>
+            </template>
+
+            <template if:true={hasError}>
+                <div class="tm-rjb__empty" role="status">
+                    <p class="tm-rjb__empty-title">Couldn’t load jobs</p>
+                    <p class="tm-rjb__empty-msg">Please refresh the page and try again.</p>
+                </div>
+            </template>
+
+            <template if:true={hasResults}>
+                <ul class="tm-rjb__list" role="list">
+                    <template for:each={jobs} for:item="job">
+                        <li key={job.id} class="tm-rjb__row">
+                            <div class="tm-rjb__row-main">
+                                <a class="tm-rjb__job-name" href={job.detailHref}>{job.displayTitle}</a>
+                                <template if:true={job.metaParts}>
+                                    <p class="tm-rjb__meta">{job.metaParts}</p>
+                                </template>
+                            </div>
+                            <div class="tm-rjb__row-aside">
+                                <template if:true={job.closeLabel}>
+                                    <span class="tm-rjb__close">{job.closeLabel}</span>
+                                </template>
+                                <a
+                                    class="tm-rjb__link"
+                                    href={job.detailHref}
+                                    aria-label={job.viewLabel}
+                                >View</a>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template if:true={showEmpty}>
+                <div class="tm-rjb__empty" role="status">
+                    <p class="tm-rjb__empty-title">{emptyTitle}</p>
+                    <p class="tm-rjb__empty-msg">{emptyMessage}</p>
+                    <template if:true={hasActiveFilter}>
+                        <button type="button" class="tm-rjb__clear tm-rjb__clear--block" onclick={handleClear}>
+                            Clear filter
+                        </button>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </section>
+</template>

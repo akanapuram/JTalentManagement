@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f70",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "TM_Job_Board",
+  "id" : "c1d2e3f4-a5b6-4789-9012-3456789abcde",
+  "label" : "Job Board",
+  "pageAccess" : "Public",
+  "routeType" : "custom-tm-job-board",
+  "type" : "route",
+  "urlPrefix" : "job-board"
+}

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Employment_History__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Talent Management employment / headcount</description>
+    <label>TM Employment History</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Id</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Employee__c</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Effective_Date__c</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Job_Title__c</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Salary__c</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Change_Reason__c</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Employment_History__c</table>
+        </columns>
+        <masterLabel>Employment History</masterLabel>
+    </sections>
+</ReportType>

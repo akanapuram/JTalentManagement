@@ -1,0 +1,18 @@
+<template>
+    <c-tm-shell theme="careers" brand-label="TM Careers" nav-items-json={navItemsJson}>
+        <div class="tm-page">
+            <template if:true={isLoading}><c-tm-skeleton count="4"></c-tm-skeleton></template>
+            <template if:true={errorMessage}><c-tm-empty-state title="Job unavailable" message={errorMessage}></c-tm-empty-state></template>
+            <template if:true={hasJob}>
+                <p class="tm-meta">{job.department} · {job.location} · {job.employmentType}</p>
+                <h1 class="tm-page__title">{job.name}</h1>
+                <p class="tm-page__sub">Closes {job.closeDate}</p>
+                <article class="tm-panel">
+                    <h2 class="tm-page__title" style="font-size:1.25rem">About this role</h2>
+                    <p style="white-space:pre-wrap; line-height:1.65">{job.description}</p>
+                </article>
+                <c-tm-apply-wizard job-id={recordId}></c-tm-apply-wizard>
+            </template>
+        </div>
+    </c-tm-shell>
+</template>

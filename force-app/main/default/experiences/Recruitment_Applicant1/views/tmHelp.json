@@ -1,0 +1,51 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "1e4ad571-5c21-4a93-8403-9470b15f519e",
+  "label" : "Help",
+  "regions" : [ {
+    "id" : "5e370dae-84f2-447b-af4d-8f40db899ba2",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "numberOfArticles" : 10,
+        "showTitle" : true,
+        "title" : "Talent Management FAQs",
+        "topicList" : [ ]
+      },
+      "componentName" : "forceCommunity:topArticleList",
+      "id" : "1f2ceacf-199c-4a91-863c-2cb545f8e576",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8513d151-297e-4994-a99c-38384cb1c03b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "faadeef9-c149-4d21-ad95-e04590a47148",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "Help and FAQs for applicants",
+        "title" : "Help"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "434ad781-cb75-4c81-a753-09cfc81cc1ce",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b48a5c3d-dfef-4cb1-b47e-43ff4e9e3081",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-tm-help"
+}

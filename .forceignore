@@ -1,0 +1,30 @@
+# List files or directories below to ignore them when running force:source:push, force:source:pull, and force:source:status
+# More information: https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_exclude_source.htm
+#
+
+package.xml
+
+# LWC configuration files
+**/jsconfig.json
+**/.eslintrc.json
+
+# LWC Jest
+**/__tests__/**
+
+node_modules/
+
+# Tooling CustomField ghosts (exist in Metadata API but not Schema/SOQL)
+destructive/ghost_fields/**
+
+# MD-child CustomEntity reports are obsolete in this org — create in Report Builder UI
+destructive/ui_only_reports/**
+
+# Temp deploy packages / probes
+.tmp/**
+deploy_scratch/**
+# Working copy for layout-assign deploys (keep out of default force-app push)
+force-app-scratch/**# Empty MatchingRules retrieve — do not redeploy (would clear rules)
+force-app/main/default/matchingRules/**
+
+# Do not redeploy full Admin profile from retrieves
+force-app/main/default/profiles/Admin.profile-meta.xml

@@ -1,0 +1,110 @@
+<template>
+    <c-tm-shell
+        theme="employee"
+        brand-label="TM Employee Hub"
+        nav-items-json={navItemsJson}
+    >
+        <div class="tm-emp-profile">
+            <div class="tm-emp-profile__inner">
+                <h1 class="tm-emp-profile__page-title">My Profile</h1>
+
+                <template if:true={isLoading}>
+                    <c-tm-skeleton count="4"></c-tm-skeleton>
+                </template>
+
+                <template if:true={hasError}>
+                    <c-tm-empty-state title="Couldn't load profile" message="Please refresh the page."></c-tm-empty-state>
+                </template>
+
+                <template if:false={isLoading}>
+                    <form class="tm-emp-profile__form" onsubmit={handleSave}>
+
+                        <!-- Identity card (read-only) -->
+                        <section class="tm-emp-profile__card" aria-labelledby="identity-heading">
+                            <h2 id="identity-heading" class="tm-emp-profile__card-title">Identity</h2>
+                            <dl class="tm-emp-profile__identity-dl">
+                                <div class="tm-emp-profile__dl-row">
+                                    <dt>Name</dt>
+                                    <dd>{profile.name}</dd>
+                                </div>
+                                <div class="tm-emp-profile__dl-row">
+                                    <dt>Email</dt>
+                                    <dd>{profile.email}</dd>
+                                </div>
+                                <div class="tm-emp-profile__dl-row">
+                                    <dt>Employee ID</dt>
+                                    <dd>{profile.employeeNumber}</dd>
+                                </div>
+                            </dl>
+                        </section>
+
+                        <!-- Editable fields -->
+                        <section class="tm-emp-profile__card" aria-labelledby="editable-heading">
+                            <h2 id="editable-heading" class="tm-emp-profile__card-title">Your Information</h2>
+
+                            <div class="tm-emp-profile__fields">
+                                <div class="tm-emp-profile__field">
+                                    <label for="ep-headline" class="tm-emp-profile__label">Professional Headline</label>
+                                    <input
+                                        id="ep-headline"
+                                        type="text"
+                                        class="tm-emp-profile__input"
+                                        value={headline}
+                                        oninput={handleHeadlineInput}
+                                        placeholder="e.g. Senior Policy Analyst"
+                                        maxlength="120"
+                                    />
+                                </div>
+
+                                <div class="tm-emp-profile__field">
+                                    <label for="ep-linkedin" class="tm-emp-profile__label">LinkedIn URL</label>
+                                    <input
+                                        id="ep-linkedin"
+                                        type="url"
+                                        class="tm-emp-profile__input"
+                                        value={linkedInUrl}
+                                        oninput={handleLinkedInInput}
+                                        placeholder="https://linkedin.com/in/…"
+                                    />
+                                </div>
+
+                                <div class="tm-emp-profile__field">
+                                    <label for="ep-workauth" class="tm-emp-profile__label">Work Authorization</label>
+                                    <select
+                                        id="ep-workauth"
+                                        class="tm-emp-profile__select"
+                                        value={workAuthorization}
+                                        onchange={handleWorkAuthChange}
+                                    >
+                                        <option value="">— Select —</option>
+                                        <option value="US Citizen">US Citizen</option>
+                                        <option value="Permanent Resident">Permanent Resident</option>
+                                        <option value="Work Visa (H-1B)">Work Visa (H-1B)</option>
+                                        <option value="OPT/CPT">OPT/CPT</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Save actions -->
+                            <div class="tm-emp-profile__actions">
+                                <button type="submit" class="tm-emp-profile__save-btn" disabled={isSaving}>
+                                    <template if:true={isSaving}>Saving…</template>
+                                    <template if:false={isSaving}>Save profile</template>
+                                </button>
+                                <template if:true={saveSuccess}>
+                                    <span class="tm-emp-profile__success-msg" role="status" aria-live="polite">Profile updated!</span>
+                                </template>
+                                <template if:true={saveError}>
+                                    <span class="tm-emp-profile__error-msg" role="alert">{saveError}</span>
+                                </template>
+                            </div>
+                        </section>
+
+                    </form>
+                </template>
+
+            </div>
+        </div>
+    </c-tm-shell>
+</template>

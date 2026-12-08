@@ -1,0 +1,49 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "a9b0c1d2-e3f4-4567-8901-23456789abcd",
+  "label" : "Job Opening",
+  "regions" : [ {
+    "id" : "c1d2e3f4-a5b6-4789-0123-456789abcdef",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "boardPath" : "job-board",
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "c:tmRecruitmentJobDetail",
+      "id" : "d2e3f4a5-b6c7-4890-1234-56789abcdef0",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e3f4a5b6-c7d8-4901-2345-6789abcdef01",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "f4a5b6c7-d8e9-4012-3456-789abcdef012",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "Job opening details",
+        "title" : "Job Opening"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "a5b6c7d8-e9f0-4123-4567-89abcdef0123",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b6c7d8e9-f0a1-4234-5678-9abcdef01234",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-tm-job-opening"
+}

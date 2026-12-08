@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>PersonAccount-TM Person Account Layout</layout>
+        <recordType>PersonAccount.TM_Applicant</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>PersonAccount-TM Person Account Layout</layout>
+        <recordType>PersonAccount.TM_Employee</recordType>
+    </layoutAssignments>
+</Profile>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Employee</fullName>
+    <active>false</active>
+    <description>Business Account placeholder — do not use. Use PersonAccount.TM_Employee.</description>
+    <label>Employee (Business - Do Not Use)</label>
+</RecordType>

@@ -1,0 +1,11 @@
+<template>
+    <div class="tm-skeleton" aria-busy="true" aria-label="Loading…" role="status">
+        <template for:each={rows} for:item="row">
+            <div key={row.key} class="tm-skeleton__group">
+                <div class="tm-skeleton__bar tm-skeleton__bar--title"></div>
+                <div class="tm-skeleton__bar tm-skeleton__bar--body"></div>
+                <div class="tm-skeleton__bar tm-skeleton__bar--short"></div>
+            </div>
+        </template>
+    </div>
+</template>

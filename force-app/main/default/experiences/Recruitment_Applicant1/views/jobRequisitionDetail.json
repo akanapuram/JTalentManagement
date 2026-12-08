@@ -1,0 +1,77 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "fe7acd59-09e1-40de-bf6f-98180def4bf8",
+  "label" : "Job Requisition Detail",
+  "regions" : [ {
+    "id" : "abfc4f1c-840d-4b36-920b-6174944878ba",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "bb2c0b5e-546e-4e95-afcd-8ca78421dfec",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "showLegacyActivityComposer" : false,
+        "tab1Type" : "details",
+        "tab2Type" : "none",
+        "tab3Type" : "none",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "49ad751f-4830-425d-853d-d5a04d3577d5",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "flowArguments" : "[{\"label\":\"recordId\",\"dataType\":\"String\",\"supportsRecordId\":true,\"value\":null}]",
+        "flowLayout" : "oneColumn",
+        "flowName" : "TM_Apply_for_Job"
+      },
+      "componentName" : "forceCommunity:flowCommunity",
+      "id" : "7e2982bc-b0fa-42f1-8a8a-ce63e8014c87",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "99362e6a-85ae-4f74-b949-243e84a1ddc2",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "fb8e3030-2ddc-446d-9620-d97a5fd68be1",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "50875460-12bc-4e6a-abee-f2bc5af4dc08",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "3eda47b7-6170-4a9a-b63d-34ce802de43f",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-a9O"
+}

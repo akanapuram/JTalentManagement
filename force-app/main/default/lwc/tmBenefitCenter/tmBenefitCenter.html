@@ -1,0 +1,102 @@
+<template>
+    <c-tm-shell
+        theme="employee"
+        brand-label="TM Employee Hub"
+        nav-items-json={navItemsJson}
+    >
+        <div class="tm-benefit-center">
+            <div class="tm-benefit-center__inner">
+                <h1 class="tm-benefit-center__page-title">Benefit Center</h1>
+
+                <!-- Benefit plans -->
+                <section class="tm-benefit-center__section" aria-labelledby="plans-heading">
+                    <h2 id="plans-heading" class="tm-benefit-center__section-title">Available Plans</h2>
+
+                    <template if:true={plansLoading}>
+                        <c-tm-skeleton count="3"></c-tm-skeleton>
+                    </template>
+
+                    <template if:true={plansError}>
+                        <c-tm-empty-state title="Couldn't load plans" message="Please refresh."></c-tm-empty-state>
+                    </template>
+
+                    <template if:true={hasPlans}>
+                        <ul class="tm-benefit-center__plans-list" role="list">
+                            <template for:each={benefitPlans} for:item="plan">
+                                <li key={plan.id} class="tm-benefit-center__plan-card">
+                                    <div class="tm-benefit-center__plan-header">
+                                        <h3 class="tm-benefit-center__plan-name">{plan.name}</h3>
+                                        <span class="tm-benefit-center__plan-type">{plan.planType}</span>
+                                    </div>
+                                    <p class="tm-benefit-center__plan-desc">{plan.description}</p>
+
+                                    <!-- Election form for this plan -->
+                                    <form class="tm-benefit-center__election-form" data-plan-id={plan.id} onsubmit={handleElectionSubmit}>
+                                        <div class="tm-benefit-center__election-field">
+                                            <label class="tm-benefit-center__election-label" for={plan.selectId}>
+                                                Coverage Level
+                                            </label>
+                                            <select
+                                                id={plan.selectId}
+                                                class="tm-benefit-center__select"
+                                                data-plan-id={plan.id}
+                                                onchange={handleCoverageChange}
+                                            >
+                                                <option value="">— Select coverage —</option>
+                                                <option value="Employee Only">Employee Only</option>
+                                                <option value="Employee + Spouse">Employee + Spouse</option>
+                                                <option value="Employee + Children">Employee + Children</option>
+                                                <option value="Family">Family</option>
+                                                <option value="Waive">Waive</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="tm-benefit-center__submit-btn" data-plan-id={plan.id} disabled={plan.isSubmitting}>
+                                            <template if:true={plan.isSubmitting}>Saving…</template>
+                                            <template if:false={plan.isSubmitting}>Save election</template>
+                                        </button>
+                                        <template if:true={plan.successMsg}>
+                                            <span class="tm-benefit-center__success-msg" role="status" aria-live="polite">{plan.successMsg}</span>
+                                        </template>
+                                        <template if:true={plan.errorMsg}>
+                                            <span class="tm-benefit-center__error-msg" role="alert">{plan.errorMsg}</span>
+                                        </template>
+                                    </form>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+
+                    <template if:true={showPlansEmpty}>
+                        <c-tm-empty-state title="No benefit plans available" message="Contact HR for more information."></c-tm-empty-state>
+                    </template>
+                </section>
+
+                <!-- Current elections -->
+                <section class="tm-benefit-center__section" aria-labelledby="elections-heading">
+                    <h2 id="elections-heading" class="tm-benefit-center__section-title">My Current Elections</h2>
+
+                    <template if:true={electionsLoading}>
+                        <c-tm-skeleton count="2"></c-tm-skeleton>
+                    </template>
+
+                    <template if:true={hasElections}>
+                        <ul class="tm-benefit-center__elections-list" role="list">
+                            <template for:each={myElections} for:item="election">
+                                <li key={election.id} class="tm-benefit-center__election-row">
+                                    <span class="tm-benefit-center__election-plan">{election.planName}</span>
+                                    <span class="tm-benefit-center__election-level">{election.coverageLevel}</span>
+                                    <c-tm-status-chip status={election.status}></c-tm-status-chip>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+
+                    <template if:true={showElectionsEmpty}>
+                        <c-tm-empty-state title="No elections on file" message="Elect coverage above to get started."></c-tm-empty-state>
+                    </template>
+                </section>
+
+            </div>
+        </div>
+    </c-tm-shell>
+</template>

@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "a9b0c1d2-e3f4-4567-8901-23456789abcd",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "TM_Job_Opening",
+  "id" : "b0c1d2e3-f4a5-4678-9012-3456789abcde",
+  "label" : "Job Opening",
+  "pageAccess" : "Public",
+  "routeType" : "custom-tm-job-opening",
+  "type" : "route",
+  "urlPrefix" : "job-opening"
+}

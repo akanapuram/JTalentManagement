@@ -1,0 +1,39 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "2dfdc1e9-ab25-427a-a9cc-c42ff5e7ddb9",
+  "label" : "Job Requisition Related List",
+  "regions" : [ {
+    "id" : "2ac7d708-d022-46bc-9fd8-f4b6acb421d1",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "cf96af41-7bed-4f0a-aa30-7ff3cdbc3cf3",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b47dd2fd-2a9e-4b61-b7be-c575e851bc44",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "e251c0c2-c48c-45e7-92c3-2c0c9ec0b47c",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-a9O"
+}

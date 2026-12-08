@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "c690b23d-97d5-4226-bb87-949e480a4d9f",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "TM_Job_Applications",
+  "id" : "6e0bf9e9-a512-491b-b266-265197122150",
+  "label" : "My Job Applications",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-tm-applications",
+  "type" : "route",
+  "urlPrefix" : "tm-applications"
+}

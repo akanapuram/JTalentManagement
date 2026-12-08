@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataCategoryGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <dataCategory>
+        <dataCategory>
+            <label>Applying</label>
+            <name>Applying</name>
+        </dataCategory>
+        <dataCategory>
+            <label>Interviews</label>
+            <name>Interviews</name>
+        </dataCategory>
+        <dataCategory>
+            <label>Offers</label>
+            <name>Offers</name>
+        </dataCategory>
+        <dataCategory>
+            <label>Benefits</label>
+            <name>Benefits</name>
+        </dataCategory>
+        <label>All</label>
+        <name>All</name>
+    </dataCategory>
+    <label>TM Talent</label>
+    <objectUsage>
+        <object>KnowledgeArticleVersion</object>
+    </objectUsage>
+</DataCategoryGroup>

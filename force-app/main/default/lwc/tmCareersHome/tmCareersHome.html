@@ -1,0 +1,69 @@
+<template>
+    <c-tm-shell
+        theme="careers"
+        brand-label="TM Careers"
+        nav-items-json={navItemsJson}
+    >
+        <!-- Hero -->
+        <section class="tm-careers-home__hero" aria-labelledby="hero-heading">
+            <div class="tm-careers-home__hero-inner">
+                <p class="tm-careers-home__hero-eyebrow">Talent Management Portal</p>
+                <h1 id="hero-heading" class="tm-careers-home__hero-headline">
+                    Find work that serves the public.
+                </h1>
+                <p class="tm-careers-home__hero-sub">
+                    Browse meaningful roles across government and public-sector teams.
+                    Your next chapter starts here.
+                </p>
+                <a href={jobsPath} class="tm-careers-home__hero-cta">Browse open roles</a>
+            </div>
+            <div class="tm-careers-home__hero-graphic" aria-hidden="true">
+                <div class="tm-careers-home__hero-shape tm-careers-home__hero-shape--a"></div>
+                <div class="tm-careers-home__hero-shape tm-careers-home__hero-shape--b"></div>
+                <div class="tm-careers-home__hero-shape tm-careers-home__hero-shape--c"></div>
+            </div>
+        </section>
+
+        <!-- Featured jobs strip -->
+        <section class="tm-careers-home__featured" aria-labelledby="featured-heading">
+            <div class="tm-careers-home__featured-inner">
+                <h2 id="featured-heading" class="tm-careers-home__featured-title">Featured openings</h2>
+
+                <template if:true={isLoading}>
+                    <c-tm-skeleton count="3"></c-tm-skeleton>
+                </template>
+
+                <template if:true={hasError}>
+                    <c-tm-empty-state
+                        title="Couldn't load jobs"
+                        message="Please refresh the page or try again later."
+                    ></c-tm-empty-state>
+                </template>
+
+                <template if:true={hasFeaturedJobs}>
+                    <ul class="tm-careers-home__job-list" role="list">
+                        <template for:each={featuredJobs} for:item="job">
+                            <li key={job.id} class="tm-careers-home__job-row">
+                                <div class="tm-careers-home__job-info">
+                                    <a href={job.detailHref} class="tm-careers-home__job-title">{job.name}</a>
+                                    <span class="tm-careers-home__job-meta">{job.department} &middot; {job.location} &middot; {job.employmentType}</span>
+                                </div>
+                                <a href={job.detailHref} class="tm-careers-home__job-link" aria-label={job.applyLabel}>Apply &rarr;</a>
+                            </li>
+                        </template>
+                    </ul>
+                    <div class="tm-careers-home__featured-footer">
+                        <a href={jobsPath} class="tm-careers-home__view-all">View all openings &rarr;</a>
+                    </div>
+                </template>
+
+                <template if:true={showEmpty}>
+                    <c-tm-empty-state
+                        title="No openings right now"
+                        message="Check back soon — new roles are posted regularly."
+                    ></c-tm-empty-state>
+                </template>
+            </div>
+        </section>
+    </c-tm-shell>
+</template>

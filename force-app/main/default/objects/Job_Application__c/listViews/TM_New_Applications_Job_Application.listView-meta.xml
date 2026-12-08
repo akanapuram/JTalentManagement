@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TM_New_Applications_Job_Application</fullName>
+    <filterScope>Queue</filterScope>
+    <label>TM New Applications</label>
+    <queue>TM_New_Applications</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>TM Recruitment Job Board</masterLabel>
+    <description>Published job list with live name filter for Recruitment Applicant</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightningCommunity__Page_Layout</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="detailBasePath"
+                type="String"
+                label="Job Detail Page Path"
+                description="Path after /s/ for job detail (public page). Do not include a leading slash."
+                default="job-opening"
+            />
+            <property
+                name="pageTitle"
+                type="String"
+                label="Page Title"
+                default="Published Jobs"
+            />
+            <property
+                name="pageSubtitle"
+                type="String"
+                label="Page Subtitle"
+                default="Search open roles by name and apply."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

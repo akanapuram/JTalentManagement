@@ -1,0 +1,49 @@
+<template>
+    <div class={rootClass}>
+        <!-- Skip link -->
+        <a href="#tm-main-content" class="tm-shell__skip-link">Skip to main content</a>
+
+        <!-- Sticky header -->
+        <header class="tm-shell__header" role="banner">
+            <div class="tm-shell__header-inner">
+                <a href="/" class="tm-shell__brand" aria-label={brandLabel}>
+                    <span class="tm-shell__brand-mark" aria-hidden="true"></span>
+                    <span class="tm-shell__brand-label">{brandLabel}</span>
+                </a>
+
+                <nav class="tm-shell__nav" aria-label="Primary navigation">
+                    <ul class="tm-shell__nav-list" role="list">
+                        <template for:each={parsedNavItems} for:item="item">
+                            <li key={item.href} class="tm-shell__nav-item">
+                                <a
+                                    href={item.href}
+                                    class={item.linkClass}
+                                    aria-current={item.ariaCurrent}
+                                >{item.label}</a>
+                            </li>
+                        </template>
+                    </ul>
+                </nav>
+
+                <template if:true={showAuthHint}>
+                    <div class="tm-shell__auth-hint">
+                        <a href="/login" class="tm-shell__auth-link">Sign in</a>
+                    </div>
+                </template>
+            </div>
+        </header>
+
+        <!-- Main content slot -->
+        <main id="tm-main-content" class="tm-shell__main" tabindex="-1">
+            <slot></slot>
+        </main>
+
+        <!-- Footer -->
+        <footer class="tm-shell__footer" role="contentinfo">
+            <div class="tm-shell__footer-inner">
+                <span class="tm-shell__footer-brand">{brandLabel}</span>
+                <span class="tm-shell__footer-copy">&copy; {currentYear}. All rights reserved.</span>
+            </div>
+        </footer>
+    </div>
+</template>

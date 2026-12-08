@@ -1,0 +1,76 @@
+<template>
+    <div class="tm-rh">
+        <section class="tm-rh__company" aria-labelledby="tm-rh-company-heading">
+            <p class="tm-rh__eyebrow">About us</p>
+            <h2 id="tm-rh-company-heading" class="tm-rh__title">{companyName}</h2>
+            <p class="tm-rh__tagline">A federal services entity</p>
+            <p class="tm-rh__lead">
+                Government of the Future designs and delivers shared services that help federal agencies
+                hire talent, modernize operations, and serve the American public with speed and accountability.
+            </p>
+            <div class="tm-rh__company-grid">
+                <div class="tm-rh__stat">
+                    <span class="tm-rh__stat-value">40+</span>
+                    <span class="tm-rh__stat-label">Federal partners</span>
+                </div>
+                <div class="tm-rh__stat">
+                    <span class="tm-rh__stat-value">18k+</span>
+                    <span class="tm-rh__stat-label">Civil servants supported</span>
+                </div>
+                <div class="tm-rh__stat">
+                    <span class="tm-rh__stat-value">Nationwide</span>
+                    <span class="tm-rh__stat-label">Mission coverage</span>
+                </div>
+            </div>
+            <p class="tm-rh__body">
+                As a federal services organization, we operate at the intersection of policy, technology, and workforce.
+                Our teams build secure platforms, advise agencies on hiring and retention, and run mission-support programs
+                that reduce duplication across government. Careers here mean public impact at scale — with clear purpose,
+                rigorous standards, and room to grow.
+            </p>
+            <a class="tm-rh__cta" href={jobsHref}>Browse federal openings →</a>
+        </section>
+
+        <section class="tm-rh__leadership" aria-labelledby="tm-rh-leadership-heading">
+            <p class="tm-rh__eyebrow">Leadership</p>
+            <h2 id="tm-rh-leadership-heading" class="tm-rh__title">Agency executive leadership</h2>
+            <p class="tm-rh__lead tm-rh__lead--tight">
+                Click a card to flip it and read each leader’s federal background.
+            </p>
+
+            <ul class="tm-rh__cards" role="list">
+                <template for:each={leaders} for:item="leader">
+                    <li key={leader.id} class="tm-rh__card-item">
+                        <button
+                            type="button"
+                            class={leader.cardClass}
+                            data-id={leader.id}
+                            aria-pressed={leader.ariaPressed}
+                            aria-label={leader.name}
+                            title={leader.hint}
+                            onclick={handleFlip}
+                            onkeydown={handleKeydown}
+                        >
+                            <span class="tm-rh__card-inner">
+                                <span class={leader.faceClass}>
+                                    <span class="tm-rh__avatar" aria-hidden="true">{leader.initials}</span>
+                                    <span class="tm-rh__role-badge">{leader.shortRole}</span>
+                                    <span class="tm-rh__person-name">{leader.name}</span>
+                                    <span class="tm-rh__person-role">{leader.role}</span>
+                                    <span class="tm-rh__person-summary">{leader.summary}</span>
+                                    <span class="tm-rh__flip-hint">Click to flip</span>
+                                </span>
+                                <span class="tm-rh__back">
+                                    <span class="tm-rh__back-role">{leader.shortRole}</span>
+                                    <span class="tm-rh__back-name">{leader.name}</span>
+                                    <span class="tm-rh__back-bio">{leader.background}</span>
+                                    <span class="tm-rh__flip-hint">Click to flip back</span>
+                                </span>
+                            </span>
+                        </button>
+                    </li>
+                </template>
+            </ul>
+        </section>
+    </div>
+</template>

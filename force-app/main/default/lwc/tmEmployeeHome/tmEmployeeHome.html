@@ -1,0 +1,45 @@
+<template>
+    <c-tm-shell
+        theme="employee"
+        brand-label="TM Employee Hub"
+        nav-items-json={navItemsJson}
+    >
+        <div class="tm-employee-home">
+            <div class="tm-employee-home__inner">
+
+                <!-- Welcome banner -->
+                <section class="tm-employee-home__welcome" aria-labelledby="welcome-heading">
+                    <template if:true={isLoading}>
+                        <c-tm-skeleton count="1"></c-tm-skeleton>
+                    </template>
+                    <template if:false={isLoading}>
+                        <div class="tm-employee-home__welcome-text">
+                            <p class="tm-employee-home__welcome-eyebrow">Welcome back</p>
+                            <h1 id="welcome-heading" class="tm-employee-home__welcome-name">{displayName}</h1>
+                            <p class="tm-employee-home__welcome-role">{displayRole}</p>
+                        </div>
+                    </template>
+                </section>
+
+                <!-- Quick links -->
+                <section class="tm-employee-home__quicklinks" aria-labelledby="quicklinks-heading">
+                    <h2 id="quicklinks-heading" class="tm-employee-home__section-title">Quick links</h2>
+                    <ul class="tm-employee-home__link-grid" role="list">
+                        <template for:each={quickLinks} for:item="link">
+                            <li key={link.href}>
+                                <a href={link.href} class="tm-employee-home__link-card">
+                                    <div class="tm-employee-home__link-icon" aria-hidden="true">{link.icon}</div>
+                                    <div class="tm-employee-home__link-text">
+                                        <span class="tm-employee-home__link-title">{link.label}</span>
+                                        <span class="tm-employee-home__link-desc">{link.description}</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
+    </c-tm-shell>
+</template>

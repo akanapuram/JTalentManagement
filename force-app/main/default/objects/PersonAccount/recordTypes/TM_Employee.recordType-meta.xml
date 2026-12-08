@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TM_Employee</fullName>
+    <active>true</active>
+    <description>Talent Management employee Person Account</description>
+    <label>Employee</label>
+</RecordType>

@@ -1,0 +1,50 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f70",
+  "label" : "Job Board",
+  "regions" : [ {
+    "id" : "e5f6a7b8-c9d0-4e1f-a2b3-c4d5e6f70819",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "detailBasePath" : "job-opening",
+        "pageSubtitle" : "Filter by job title to find the right opening.",
+        "pageTitle" : "Published Jobs"
+      },
+      "componentName" : "c:tmRecruitmentJobBoard",
+      "id" : "f6a7b8c9-d0e1-4f2a-b3c4-d5e6f7081920",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a7b8c9d0-e1f2-403a-b4c5-e6f708192031",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "b8c9d0e1-f2a3-414b-c5d6-f70819203142",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "Browse and filter published job openings",
+        "title" : "Job Board"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "c9d0e1f2-a3b4-425c-d6e7-081920314253",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d0e1f2a3-b4c5-436d-e7f8-192031425364",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-tm-job-board"
+}

@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "fe7acd59-09e1-40de-bf6f-98180def4bf8",
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "configurationTags" : [ ],
+  "devName" : "Job_Requisition_Detail",
+  "id" : "414b391b-f6fb-470e-97d1-240b534f123b",
+  "label" : "Job Requisition Detail",
+  "objectApiName" : "Job_Requisition__c",
+  "routeType" : "detail-a9O",
+  "type" : "route",
+  "urlPrefix" : "job-requisition"
+}

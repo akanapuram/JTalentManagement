@@ -1,0 +1,212 @@
+:host {
+    display: block;
+}
+
+/* ── Skip link ── */
+.tm-shell__skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.tm-shell__skip-link:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 1rem;
+    background: var(--tm-color-accent, #0D9488);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-decoration: none;
+    outline: 3px solid var(--tm-color-ink, #0F1C2E);
+    outline-offset: 2px;
+}
+
+/* ── Header ── */
+.tm-shell__header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--tm-color-ink, #0F1C2E);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tm-shell__header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: var(--tm-max-width, 72rem);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 4rem;
+}
+
+/* ── Brand ── */
+.tm-shell__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.tm-shell__brand:focus-visible {
+    outline: 2px solid var(--tm-color-accent, #0D9488);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.tm-shell__brand-mark {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--tm-color-accent, #0D9488);
+    border-radius: 6px;
+    position: relative;
+}
+
+.tm-shell__brand-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+
+.tm-shell__brand-label {
+    font-family: var(--tm-font-display, 'Fraunces', Georgia, serif);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+}
+
+/* ── Nav ── */
+.tm-shell__nav {
+    flex: 1;
+}
+
+.tm-shell__nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tm-shell__nav-link {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+}
+
+.tm-shell__nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tm-shell__nav-link:focus-visible {
+    outline: 2px solid var(--tm-color-accent, #0D9488);
+    outline-offset: 2px;
+}
+
+.tm-shell__nav-link--current {
+    color: #fff;
+    background: rgba(13, 148, 136, 0.2);
+}
+
+/* ── Auth hint ── */
+.tm-shell__auth-hint {
+    margin-left: auto;
+}
+
+.tm-shell__auth-link {
+    display: inline-block;
+    padding: 0.375rem 1rem;
+    color: #fff;
+    background: var(--tm-color-accent, #0D9488);
+    text-decoration: none;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: opacity 0.15s;
+}
+
+.tm-shell__auth-link:hover {
+    opacity: 0.9;
+}
+
+.tm-shell__auth-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ── Main ── */
+.tm-shell__main {
+    min-height: calc(100vh - 4rem - 3.5rem);
+    background: var(--tm-color-mist, #F0F4F8);
+    outline: none;
+}
+
+.tm-shell__main:focus-visible {
+    outline: 2px solid var(--tm-color-accent, #0D9488);
+}
+
+/* ── Footer ── */
+.tm-shell__footer {
+    background: var(--tm-color-ink, #0F1C2E);
+    padding: 1rem 1.5rem;
+}
+
+.tm-shell__footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: var(--tm-max-width, 72rem);
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.tm-shell__footer-brand {
+    font-family: var(--tm-font-display, 'Fraunces', Georgia, serif);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.tm-shell__footer-copy {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .tm-shell__nav {
+        display: none;
+    }
+
+    .tm-shell__header-inner {
+        padding: 0 1rem;
+    }
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Employment_History__c$Name</field>
+    </columns>
+    <columns>
+        <field>Employment_History__c$Employee__c</field>
+    </columns>
+    <columns>
+        <field>Employment_History__c$Job_Title__c</field>
+    </columns>
+    <columns>
+        <field>Employment_History__c$Salary__c</field>
+    </columns>
+    <columns>
+        <field>Employment_History__c$CreatedDate</field>
+    </columns>
+    <description>Hire employment history rows (CRT TM_Employment_History__c)</description>
+    <filter>
+        <criteriaItems>
+            <column>Employment_History__c$Change_Reason__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Hire</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Month</dateGranularity>
+        <field>Employment_History__c$Effective_Date__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>TM Headcount Hires</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>TM_Employment_History__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Employment_History__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

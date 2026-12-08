@@ -1,0 +1,225 @@
+:host {
+    display: block;
+}
+
+.tm-benefit-center {
+    background: var(--tm-color-mist, #F0F4F8);
+    padding: 2.5rem 1.5rem 4rem;
+}
+
+.tm-benefit-center__inner {
+    max-width: var(--tm-max-width, 72rem);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.tm-benefit-center__page-title {
+    font-family: var(--tm-font-display, 'Fraunces', Georgia, serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0;
+}
+
+/* ── Section ── */
+.tm-benefit-center__section {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 28, 46, 0.07);
+    padding: 1.75rem 2rem;
+}
+
+.tm-benefit-center__section-title {
+    font-family: var(--tm-font-display, 'Fraunces', Georgia, serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid rgba(15, 28, 46, 0.07);
+}
+
+/* ── Plans ── */
+.tm-benefit-center__plans-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.tm-benefit-center__plan-card {
+    padding: 1.25rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(15, 28, 46, 0.09);
+    background: rgba(15, 28, 46, 0.015);
+}
+
+.tm-benefit-center__plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tm-benefit-center__plan-name {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0;
+}
+
+.tm-benefit-center__plan-type {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tm-color-accent, #0D9488);
+    background: rgba(13, 148, 136, 0.1);
+    padding: 0.1875rem 0.625rem;
+    border-radius: 999px;
+}
+
+.tm-benefit-center__plan-desc {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    color: rgba(15, 28, 46, 0.6);
+    margin: 0 0 1rem;
+    line-height: 1.6;
+}
+
+/* ── Election form ── */
+.tm-benefit-center__election-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.tm-benefit-center__election-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1 1 160px;
+}
+
+.tm-benefit-center__election-label {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(15, 28, 46, 0.5);
+}
+
+.tm-benefit-center__select {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid rgba(15, 28, 46, 0.18);
+    border-radius: 6px;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    color: var(--tm-color-ink, #0F1C2E);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tm-benefit-center__select:focus {
+    border-color: var(--tm-color-accent, #0D9488);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.tm-benefit-center__submit-btn {
+    flex-shrink: 0;
+    padding: 0.5rem 1.25rem;
+    background: var(--tm-color-accent, #0D9488);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.tm-benefit-center__submit-btn:hover:not(:disabled) { opacity: 0.88; }
+
+.tm-benefit-center__submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tm-benefit-center__submit-btn:focus-visible {
+    outline: 2px solid var(--tm-color-ink, #0F1C2E);
+    outline-offset: 2px;
+}
+
+.tm-benefit-center__success-msg {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--tm-color-accent, #0D9488);
+}
+
+.tm-benefit-center__error-msg {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    color: #b91c1c;
+}
+
+/* ── Elections list ── */
+.tm-benefit-center__elections-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.tm-benefit-center__election-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid rgba(15, 28, 46, 0.06);
+    flex-wrap: wrap;
+}
+
+.tm-benefit-center__election-row:last-child { border-bottom: none; }
+
+.tm-benefit-center__election-plan {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--tm-color-ink, #0F1C2E);
+    flex: 1;
+}
+
+.tm-benefit-center__election-level {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    color: rgba(15, 28, 46, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tm-benefit-center__submit-btn,
+    .tm-benefit-center__select { transition: none; }
+}
+
+@media (max-width: 640px) {
+    .tm-benefit-center { padding: 1.5rem 1rem 3rem; }
+    .tm-benefit-center__section { padding: 1.25rem; }
+    .tm-benefit-center__election-form { flex-direction: column; align-items: stretch; }
+    .tm-benefit-center__submit-btn { width: 100%; text-align: center; }
+}

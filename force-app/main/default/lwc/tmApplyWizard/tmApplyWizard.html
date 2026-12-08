@@ -1,0 +1,55 @@
+<template>
+    <section class="tm-panel" aria-labelledby="apply-heading">
+        <h2 id="apply-heading" class="tm-page__title" style="font-size:1.35rem">Apply for this role</h2>
+        <div class="tm-steps" aria-hidden="true">
+            <span class={step1Class}>1 Resume</span>
+            <span class={step2Class}>2 Cover letter</span>
+            <span class={step3Class}>3 Citizenship</span>
+            <span class={step4Class}>4 Review</span>
+        </div>
+        <template if:true={isSuccess}>
+            <p class="tm-success" role="status">Application submitted. We will keep you updated.</p>
+            <a class="tm-link" href="/tm-applications">View my applications →</a>
+        </template>
+        <template if:true={errorMessage}>
+            <p class="tm-error" role="alert">{errorMessage}</p>
+        </template>
+        <template if:true={isStep1}>
+            <div class="tm-field">
+                <label for="resume">Attach your resume</label>
+                <input id="resume" type="file" accept=".pdf,.doc,.docx" onchange={handleResume} />
+                <template if:true={resumeFileName}>
+                    <p class="tm-meta">Selected: {resumeFileName}</p>
+                </template>
+            </div>
+            <button class="tm-btn tm-btn--primary" onclick={goNext}>Continue</button>
+        </template>
+        <template if:true={isStep2}>
+            <div class="tm-field">
+                <label for="cover">Cover letter</label>
+                <textarea id="cover" rows="8" oninput={handleCoverLetter}>{coverLetter}</textarea>
+            </div>
+            <button class="tm-btn tm-btn--ghost" onclick={goBack}>Back</button>
+            <button class="tm-btn tm-btn--primary" onclick={goNext}>Continue</button>
+        </template>
+        <template if:true={isStep3}>
+            <fieldset class="tm-field">
+                <legend>Are you a US citizen?</legend>
+                <label><input type="radio" name="citizen" value="Yes" checked={isCitizenYes} onchange={handleCitizen} /> Yes</label>
+                <label><input type="radio" name="citizen" value="No" checked={isCitizenNo} onchange={handleCitizen} /> No</label>
+            </fieldset>
+            <button class="tm-btn tm-btn--ghost" onclick={goBack}>Back</button>
+            <button class="tm-btn tm-btn--primary" onclick={goNext}>Continue</button>
+        </template>
+        <template if:true={isStep4}>
+            <p><strong>Resume:</strong> {resumeFileName}</p>
+            <p><strong>US citizen:</strong> {usCitizen}</p>
+            <p class="tm-meta" style="white-space:pre-wrap">{coverLetter}</p>
+            <button class="tm-btn tm-btn--ghost" onclick={goBack} disabled={isSaving}>Back</button>
+            <button class="tm-btn tm-btn--primary" onclick={handleSubmit} disabled={isSaving}>
+                <template if:true={isSaving}>Submitting…</template>
+                <template if:false={isSaving}>Submit application</template>
+            </button>
+        </template>
+    </section>
+</template>

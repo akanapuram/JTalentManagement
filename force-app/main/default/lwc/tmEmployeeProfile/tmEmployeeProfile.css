@@ -1,0 +1,174 @@
+:host {
+    display: block;
+}
+
+.tm-emp-profile {
+    background: var(--tm-color-mist, #F0F4F8);
+    padding: 2.5rem 1.5rem 4rem;
+}
+
+.tm-emp-profile__inner {
+    max-width: 46rem;
+    margin: 0 auto;
+}
+
+.tm-emp-profile__page-title {
+    font-family: var(--tm-font-display, 'Fraunces', Georgia, serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0 0 2rem;
+}
+
+.tm-emp-profile__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ── Cards ── */
+.tm-emp-profile__card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 28, 46, 0.07);
+    padding: 1.75rem 2rem;
+}
+
+.tm-emp-profile__card-title {
+    font-family: var(--tm-font-display, 'Fraunces', Georgia, serif);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(15, 28, 46, 0.07);
+}
+
+/* ── Identity dl ── */
+.tm-emp-profile__identity-dl {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.tm-emp-profile__dl-row {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.5rem;
+    align-items: baseline;
+}
+
+.tm-emp-profile__dl-row dt {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(15, 28, 46, 0.45);
+}
+
+.tm-emp-profile__dl-row dd {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0;
+}
+
+/* ── Fields ── */
+.tm-emp-profile__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.tm-emp-profile__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.tm-emp-profile__label {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--tm-color-ink, #0F1C2E);
+}
+
+.tm-emp-profile__input,
+.tm-emp-profile__select {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid rgba(15, 28, 46, 0.18);
+    border-radius: 6px;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    color: var(--tm-color-ink, #0F1C2E);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tm-emp-profile__input:focus,
+.tm-emp-profile__select:focus {
+    border-color: var(--tm-color-accent, #0D9488);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+/* ── Actions ── */
+.tm-emp-profile__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tm-emp-profile__save-btn {
+    padding: 0.5625rem 1.5rem;
+    background: var(--tm-color-accent, #0D9488);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.tm-emp-profile__save-btn:hover:not(:disabled) { opacity: 0.88; }
+
+.tm-emp-profile__save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.tm-emp-profile__save-btn:focus-visible {
+    outline: 2px solid var(--tm-color-ink, #0F1C2E);
+    outline-offset: 2px;
+}
+
+.tm-emp-profile__success-msg {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--tm-color-accent, #0D9488);
+}
+
+.tm-emp-profile__error-msg {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    color: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tm-emp-profile__save-btn,
+    .tm-emp-profile__input,
+    .tm-emp-profile__select { transition: none; }
+}
+
+@media (max-width: 640px) {
+    .tm-emp-profile { padding: 1.5rem 1rem 3rem; }
+    .tm-emp-profile__card { padding: 1.25rem; }
+    .tm-emp-profile__dl-row { grid-template-columns: 1fr; gap: 0.1rem; }
+}

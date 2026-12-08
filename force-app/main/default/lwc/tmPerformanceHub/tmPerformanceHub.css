@@ -1,0 +1,169 @@
+:host {
+    display: block;
+}
+
+.tm-perf-hub {
+    background: var(--tm-color-mist, #F0F4F8);
+    padding: 2.5rem 1.5rem 4rem;
+}
+
+.tm-perf-hub__inner {
+    max-width: 52rem;
+    margin: 0 auto;
+}
+
+.tm-perf-hub__page-title {
+    font-family: var(--tm-font-display, 'Fraunces', Georgia, serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0 0 2rem;
+}
+
+/* ── Review list ── */
+.tm-perf-hub__review-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.tm-perf-hub__review-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 28, 46, 0.07);
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    animation: tm-rev-in 0.35s ease both;
+}
+
+.tm-perf-hub__review-card:nth-child(1) { animation-delay: 0.05s; }
+.tm-perf-hub__review-card:nth-child(2) { animation-delay: 0.1s; }
+.tm-perf-hub__review-card:nth-child(3) { animation-delay: 0.15s; }
+.tm-perf-hub__review-card:nth-child(n+4){ animation-delay: 0.2s; }
+
+.tm-perf-hub__review-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tm-perf-hub__review-title {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0 0 0.25rem;
+}
+
+.tm-perf-hub__review-period {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.8125rem;
+    color: rgba(15, 28, 46, 0.5);
+}
+
+.tm-perf-hub__review-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tm-perf-hub__review-label {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(15, 28, 46, 0.45);
+    margin: 0;
+}
+
+.tm-perf-hub__review-text {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--tm-color-ink, #0F1C2E);
+    margin: 0;
+    padding: 0.875rem 1rem;
+    background: rgba(15, 28, 46, 0.03);
+    border-radius: 6px;
+}
+
+.tm-perf-hub__textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(15, 28, 46, 0.18);
+    border-radius: 6px;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    color: var(--tm-color-ink, #0F1C2E);
+    background: #fff;
+    resize: vertical;
+    min-height: 7rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+}
+
+.tm-perf-hub__textarea:focus {
+    border-color: var(--tm-color-accent, #0D9488);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.tm-perf-hub__comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 0.625rem;
+}
+
+.tm-perf-hub__save-btn {
+    padding: 0.4375rem 1.125rem;
+    background: var(--tm-color-accent, #0D9488);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.tm-perf-hub__save-btn:hover:not(:disabled) { opacity: 0.88; }
+
+.tm-perf-hub__save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.tm-perf-hub__save-btn:focus-visible {
+    outline: 2px solid var(--tm-color-ink, #0F1C2E);
+    outline-offset: 2px;
+}
+
+.tm-perf-hub__saved-msg {
+    font-family: var(--tm-font-ui, 'DM Sans', system-ui, sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--tm-color-accent, #0D9488);
+}
+
+@keyframes tm-rev-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tm-perf-hub__review-card { animation: none; }
+    .tm-perf-hub__save-btn,
+    .tm-perf-hub__textarea { transition: none; }
+}
+
+@media (max-width: 640px) {
+    .tm-perf-hub { padding: 1.5rem 1rem 3rem; }
+    .tm-perf-hub__review-card { padding: 1.25rem; }
+}

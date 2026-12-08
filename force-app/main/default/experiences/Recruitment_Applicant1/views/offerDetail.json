@@ -1,0 +1,77 @@
+{
+  "appPageId" : "c1857bfa-5ce6-40d8-a9ca-f1a64d399d34",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "548a28fb-52c7-49eb-9c2a-682204ef7853",
+  "label" : "Offer Detail",
+  "regions" : [ {
+    "id" : "777e5cef-3e84-48bc-823d-10aa7c98d9bc",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "00dee8dc-9473-4013-a84f-d87e470529d1",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "showLegacyActivityComposer" : false,
+        "tab1Type" : "details",
+        "tab2Type" : "none",
+        "tab3Type" : "none",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "0411d4da-ffc8-48f2-bf19-1426e9c7bb3b",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "flowArguments" : "[{\"label\":\"recordId\",\"dataType\":\"String\",\"supportsRecordId\":true,\"value\":null}]",
+        "flowLayout" : "oneColumn",
+        "flowName" : "TM_Review_Offer"
+      },
+      "componentName" : "forceCommunity:flowCommunity",
+      "id" : "beb14d6a-c24d-44df-bc79-b117c503c315",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "670cc147-c19f-4e47-bea0-00777f494b15",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "438c051e-1d0a-48ba-b0cc-c9164b492843",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "6f640b6e-2922-4359-9286-1b5ee6f99f78",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1bd9c76f-e796-4d3a-830b-23eac979f29f",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-a9P"
+}
