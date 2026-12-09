@@ -25,6 +25,18 @@
 - Scope was **admin user only**: guest, community users, profiles and permission sets were not touched.
 - Admin site login for testing: `/servlet/networks/switch?networkId=0DBfj000005E9Ln&startURL=/s/job-opening?recordId=<id>`
 
+## Home page redesign — 2026-12-09
+- `tmRecruitmentHome` rebuilt with these sections:
+  - Job search card under the banner (shows the live open-position count; submits to `/job-board?q=`)
+  - 3 live featured openings (`getPublishedJobs`)
+  - "Track my applications" strip (signed-in only)
+  - How hiring works (4 steps)
+  - About + stats
+  - Leadership cards with an accessible "Read background" disclosure (replaces flip cards)
+- `tmRecruitmentJobBoard` reads `?q=` to prefill its filter. Clear button selector fixed (`.tm-rjb__input`).
+- The banner (OmniStudio flexcard) and site header are unchanged. No Experience publish was needed.
+- Verified as admin: renders desktop and mobile, search → filtered board, toggle sets aria-expanded.
+
 ## Goal
 Phases 0–7 delivered the declarative TA Talent Management stack (Person Account lifecycle, recruiting + HR objects, Service Console, Flows, Experience Cloud).
 

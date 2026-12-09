@@ -1,4 +1,5 @@
 import { LightningElement, api, wire, track } from 'lwc';
+import { CurrentPageReference } from 'lightning/navigation';
 import getPublishedJobs from '@salesforce/apex/TM_CareersService.getPublishedJobs';
 
 const DEBOUNCE_MS = 200;
@@ -15,6 +16,28 @@ export default class TmRecruitmentJobBoard extends LightningElement {
     isLoading = true;
     hasError = false;
     _debounceTimer;
+    _prefillPending = false;
+
+    /** Supports deep links from Home: /job-board?q=<title> */
+    @wire(CurrentPageReference)
+    handlePageRef(pageRef) {
+        const q = pageRef && pageRef.state && pageRef.state.q;
+        if (q && q !== this.nameFilter) {
+            this.nameFilter = q;
+            this._prefillPending = true;
+        }
+    }
+
+    renderedCallback() {
+        if (!this._prefillPending) {
+            return;
+        }
+        const input = this.template.querySelector('.tm-rjb__input');
+        if (input) {
+            input.value = this.nameFilter;
+            this._prefillPending = false;
+        }
+    }
 
     @wire(getPublishedJobs, { searchKey: '', department: '', location: '' })
     wiredJobs({ error, data }) {
@@ -100,7 +123,7 @@ export default class TmRecruitmentJobBoard extends LightningElement {
 
     handleClear() {
         this.nameFilter = '';
-        const input = this.template.querySelector('#tm-recruitment-job-title');
+        const input = this.template.querySelector('.tm-rjb__input');
         if (input) {
             input.value = '';
             input.focus();
