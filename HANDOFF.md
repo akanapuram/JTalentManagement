@@ -5,6 +5,26 @@
 **Username:** `trailsignup.9deedb54c436c2@salesforce.com`  
 **Project:** `/Users/akanapuram/Documents/Salesforce Projects/Talent-Management`
 
+## Latest update — 2026-12-09 (README + Apply UX hardening, admin-only scope)
+- **README.md rewritten.** It now covers the current architecture, the LWCs on Recruitment Applicant, deploy/test commands and the smoke test.
+- **`TM_CareersService.hasOpenApplication(jobId)`** (cacheable, lookup-only; never creates a Person Account). The job detail shows "You've already applied → View application status" instead of Start. The duplicate check is shared with `submitApplication`.
+- **`tmRecruitmentJobDetail` fixes:**
+  - The cover letter now refills after Review → Edit (synced in `renderedCallback`; `value=` binding alone didn't repopulate the textarea).
+  - The file-read error is no longer wiped.
+  - Focus moves to the step heading, the error alert and the success heading.
+  - Edit buttons are labelled (Edit resume / cover letter / citizenship).
+  - Redundant radiogroup role removed.
+  - Short-cover-letter tip added (non-blocking).
+  - Success state adds a "Browse more jobs" link.
+- **Tests** (`TM_PortalServicesTest`): happy-path submit + resume File, duplicate blocked, `hasOpenApplication`, admin sees own app in `getMyApplications` (replaced the outdated "throws for admin" test). **36/36 pass**; `TM_CareersService` 78%.
+- **Smoke test (admin via site switcher, 2026-12-09): PASS.**
+  - Wizard on Data Analyst I → JA-0041 (Submitted / Career Site / US citizen Yes / Resume_Test.pdf).
+  - Reload shows already applied; the application is listed in `/tm-applications`.
+  - .txt and >2 MB files are rejected.
+  - JA-0041 is kept as UAT evidence.
+- Scope was **admin user only**: guest, community users, profiles and permission sets were not touched.
+- Admin site login for testing: `/servlet/networks/switch?networkId=0DBfj000005E9Ln&startURL=/s/job-opening?recordId=<id>`
+
 ## Goal
 Phases 0–7 delivered the declarative TA Talent Management stack (Person Account lifecycle, recruiting + HR objects, Service Console, Flows, Experience Cloud).
 

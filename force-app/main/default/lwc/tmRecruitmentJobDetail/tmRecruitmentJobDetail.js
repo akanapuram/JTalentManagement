@@ -2,9 +2,12 @@ import { LightningElement, api, wire, track } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import getJobDetail from '@salesforce/apex/TM_CareersService.getJobDetail';
 import submitApplication from '@salesforce/apex/TM_CareersService.submitApplication';
+import hasOpenApplication from '@salesforce/apex/TM_CareersService.hasOpenApplication';
+import { refreshApex } from '@salesforce/apex';
 import isGuest from '@salesforce/user/isGuest';
 
 const MAX_RESUME_BYTES = 2 * 1024 * 1024;
+const SHORT_COVER_LETTER = 50;
 const STEP_COPY = {
     1: {
         title: 'Attach your resume',
@@ -47,6 +50,10 @@ export default class TmRecruitmentJobDetail extends LightningElement {
     usCitizen;
     isDragging = false;
 
+    alreadyApplied = false;
+    _openAppWire;
+    _pendingFocus;
+
     @wire(CurrentPageReference)
     handlePageRef(pageRef) {
         const fromState = pageRef && pageRef.state && pageRef.state.recordId;
@@ -77,6 +84,34 @@ export default class TmRecruitmentJobDetail extends LightningElement {
                 (error.body && error.body.message) || 'Unable to load this job.';
             this.job = undefined;
         }
+    }
+
+    @wire(hasOpenApplication, { jobId: '$effectiveRecordId' })
+    wiredOpenApp(result) {
+        this._openAppWire = result;
+        if (result.data !== undefined) {
+            this.alreadyApplied = result.data === true;
+        }
+    }
+
+    renderedCallback() {
+        // Textarea value binding doesn't repopulate on re-render; sync it manually
+        const cover = this.template.querySelector('textarea[data-id="cover"]');
+        if (cover && cover.value !== (this.coverLetter || '')) {
+            cover.value = this.coverLetter || '';
+        }
+        if (!this._pendingFocus) {
+            return;
+        }
+        const el = this.template.querySelector(`[data-focus="${this._pendingFocus}"]`);
+        if (el) {
+            el.focus();
+            this._pendingFocus = undefined;
+        }
+    }
+
+    _focusLater(key) {
+        this._pendingFocus = key;
     }
 
     get hasJob() {
@@ -125,7 +160,23 @@ export default class TmRecruitmentJobDetail extends LightningElement {
     }
 
     get showApplyStart() {
-        return !isGuest && !!this.effectiveRecordId && this.hasJob && !this.applicationId && !this.wizardOpen;
+        return (
+            !isGuest &&
+            !!this.effectiveRecordId &&
+            this.hasJob &&
+            !this.applicationId &&
+            !this.wizardOpen &&
+            !this.alreadyApplied
+        );
+    }
+
+    get showAlreadyApplied() {
+        return !isGuest && this.hasJob && this.alreadyApplied && !this.applicationId;
+    }
+
+    get coverLetterTooShort() {
+        const len = (this.coverLetter || '').trim().length;
+        return len > 0 && len < SHORT_COVER_LETTER;
     }
 
     get showWizard() {
@@ -214,32 +265,41 @@ export default class TmRecruitmentJobDetail extends LightningElement {
         this.wizardOpen = true;
         this.step = 1;
         this.applyError = undefined;
+        this._focusLater('step-heading');
     }
 
     cancelWizard() {
         this.resetWizardState(false);
+        this._focusLater('start-btn');
+    }
+
+    _setError(message) {
+        this.applyError = message;
+        this._focusLater('apply-error');
     }
 
     goNext() {
         this.applyError = undefined;
         if (this.step === 1 && !this.resumeBase64) {
-            this.applyError = 'Please attach your resume to continue.';
+            this._setError('Please attach your resume to continue.');
             return;
         }
         if (this.step === 2 && !(this.coverLetter && this.coverLetter.trim())) {
-            this.applyError = 'Please enter a cover letter to continue.';
+            this._setError('Please enter a cover letter to continue.');
             return;
         }
         if (this.step === 3 && this.usCitizen !== 'Yes' && this.usCitizen !== 'No') {
-            this.applyError = 'Please select Yes or No.';
+            this._setError('Please select Yes or No.');
             return;
         }
         this.step = Math.min(4, this.step + 1);
+        this._focusLater('step-heading');
     }
 
     goBack() {
         this.applyError = undefined;
         this.step = Math.max(1, this.step - 1);
+        this._focusLater('step-heading');
     }
 
     jumpToStep(event) {
@@ -247,6 +307,7 @@ export default class TmRecruitmentJobDetail extends LightningElement {
         if (next >= 1 && next <= 4) {
             this.applyError = undefined;
             this.step = next;
+            this._focusLater('step-heading');
         }
     }
 
@@ -303,10 +364,15 @@ export default class TmRecruitmentJobDetail extends LightningElement {
                 resumeBase64: this.resumeBase64
             });
             this.wizardOpen = false;
+            this._focusLater('success-heading');
+            if (this._openAppWire) {
+                refreshApex(this._openAppWire);
+            }
         } catch (e) {
-            this.applyError =
+            this._setError(
                 (e.body && e.body.message) ||
-                'Could not submit your application. Please try again.';
+                    'Could not submit your application. Please try again.'
+            );
         } finally {
             this.isSubmitting = false;
         }
@@ -335,14 +401,14 @@ export default class TmRecruitmentJobDetail extends LightningElement {
         }
         const allowed = /\.(pdf|doc|docx)$/i;
         if (!allowed.test(file.name)) {
-            this.applyError = 'Please upload a PDF, DOC, or DOCX file.';
+            this._setError('Please upload a PDF, DOC, or DOCX file.');
             if (inputEl) {
                 inputEl.value = '';
             }
             return;
         }
         if (file.size > MAX_RESUME_BYTES) {
-            this.applyError = 'Resume must be 2 MB or smaller.';
+            this._setError('Resume must be 2 MB or smaller.');
             if (inputEl) {
                 inputEl.value = '';
             }
@@ -357,8 +423,9 @@ export default class TmRecruitmentJobDetail extends LightningElement {
             this.resumeBase64 = comma >= 0 ? String(result).substring(comma + 1) : String(result);
         };
         reader.onerror = () => {
-            this.applyError = 'Could not read that file. Please try another resume.';
+            // Clear file state first so the error message is not wiped
             this.clearResume();
+            this._setError('Could not read that file. Please try another resume.');
         };
         reader.readAsDataURL(file);
     }

@@ -812,3 +812,29 @@
         padding-right: 2.5rem;
     }
 }
+
+/* ── Apply UX hardening ───────────────────────────────────────────── */
+.tm-rjd__wizard-title:focus,
+.tm-rjd__success-title:focus,
+.tm-rjd__apply-error:focus {
+    outline: none;
+}
+.tm-rjd__wizard-title:focus-visible,
+.tm-rjd__success-title:focus-visible,
+.tm-rjd__apply-error:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.tm-rjd__hint--soft {
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+.tm-rjd__success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1rem;
+}

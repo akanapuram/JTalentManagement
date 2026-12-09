@@ -89,9 +89,30 @@
                             </p>
                         </div>
                         <div class="tm-rjd__apply-intro-action">
-                            <button type="button" class="tm-rjd__apply-btn" onclick={startWizard}>
+                            <button
+                                type="button"
+                                class="tm-rjd__apply-btn"
+                                data-focus="start-btn"
+                                onclick={startWizard}
+                            >
                                 Start application
                             </button>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={showAlreadyApplied}>
+                    <div class="tm-rjd__apply-intro" role="status">
+                        <div class="tm-rjd__apply-intro-copy">
+                            <p class="tm-rjd__panel-kicker">Application on file</p>
+                            <h2 class="tm-rjd__panel-title">You've already applied</h2>
+                            <p class="tm-rjd__apply-msg">
+                                Your application for <strong>{displayTitle}</strong> is in review.
+                                Check its status in My Applications.
+                            </p>
+                        </div>
+                        <div class="tm-rjd__apply-intro-action">
+                            <a href={applicationsHref} class="tm-rjd__apply-btn">View application status</a>
                         </div>
                     </div>
                 </template>
@@ -100,7 +121,9 @@
                     <header class="tm-rjd__wizard-head">
                         <div>
                             <p class="tm-rjd__wizard-kicker">Application</p>
-                            <h2 class="tm-rjd__wizard-title">{stepTitle}</h2>
+                            <h2 class="tm-rjd__wizard-title" tabindex="-1" data-focus="step-heading">
+                                {stepTitle}
+                            </h2>
                             <p class="tm-rjd__wizard-sub">{stepSubtitle}</p>
                         </div>
                         <p class="tm-rjd__wizard-count" aria-live="polite">
@@ -133,7 +156,9 @@
                     </div>
 
                     <template if:true={applyError}>
-                        <p class="tm-rjd__apply-error" role="alert">{applyError}</p>
+                        <p class="tm-rjd__apply-error" role="alert" tabindex="-1" data-focus="apply-error">
+                            {applyError}
+                        </p>
                     </template>
 
                     <div class="tm-rjd__step-panel">
@@ -211,12 +236,21 @@
                                 </p>
                                 <textarea
                                     id="tm-cover"
+                                    data-id="cover"
                                     class="tm-rjd__textarea"
                                     rows="10"
                                     maxlength="32000"
                                     placeholder="Write a brief cover letter…"
+                                    aria-describedby="tm-cover-hint"
+                                    value={coverLetter}
                                     oninput={handleCoverLetter}
-                                >{coverLetter}</textarea>
+                                ></textarea>
+                                <template if:true={coverLetterTooShort}>
+                                    <p id="tm-cover-hint" class="tm-rjd__hint tm-rjd__hint--soft">
+                                        Tip: a few sentences about your relevant experience helps
+                                        hiring managers. You can still continue.
+                                    </p>
+                                </template>
                             </div>
                         </template>
 
@@ -224,7 +258,7 @@
                             <fieldset class="tm-rjd__field tm-rjd__fieldset">
                                 <legend class="tm-rjd__label">Are you a US citizen?</legend>
                                 <p class="tm-rjd__hint">Select one option to continue.</p>
-                                <div class="tm-rjd__choice-grid" role="radiogroup" aria-label="US citizenship">
+                                <div class="tm-rjd__choice-grid">
                                     <label class={citizenYesClass}>
                                         <input
                                             class="tm-rjd__choice-input"
@@ -266,6 +300,7 @@
                                             type="button"
                                             class="tm-rjd__text-btn"
                                             data-step="1"
+                                            aria-label="Edit resume"
                                             onclick={jumpToStep}
                                         >
                                             Edit
@@ -287,6 +322,7 @@
                                             type="button"
                                             class="tm-rjd__text-btn"
                                             data-step="2"
+                                            aria-label="Edit cover letter"
                                             onclick={jumpToStep}
                                         >
                                             Edit
@@ -302,6 +338,7 @@
                                             type="button"
                                             class="tm-rjd__text-btn"
                                             data-step="3"
+                                            aria-label="Edit citizenship"
                                             onclick={jumpToStep}
                                         >
                                             Edit
@@ -373,14 +410,19 @@
                 <template if:true={showApplySuccess}>
                     <div class="tm-rjd__success" role="status">
                         <p class="tm-rjd__success-kicker">Submitted</p>
-                        <h2 class="tm-rjd__success-title">Your application is in</h2>
+                        <h2 class="tm-rjd__success-title" tabindex="-1" data-focus="success-heading">
+                            Your application is in
+                        </h2>
                         <p class="tm-rjd__success-msg">
                             We received your materials for <strong>{displayTitle}</strong>.
                             You can track status anytime from My Applications.
                         </p>
-                        <a href={applicationsHref} class="tm-rjd__apply-btn">
-                            View my applications
-                        </a>
+                        <div class="tm-rjd__success-actions">
+                            <a href={applicationsHref} class="tm-rjd__apply-btn">
+                                View my applications
+                            </a>
+                            <a href={boardHref} class="tm-rjd__back-link">Browse more jobs</a>
+                        </div>
                     </div>
                 </template>
             </section>
