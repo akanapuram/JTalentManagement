@@ -3,7 +3,7 @@
     <apiVersion>62.0</apiVersion>
     <isExposed>true</isExposed>
     <masterLabel>TM Recruitment Job Board</masterLabel>
-    <description>Published job list with live name filter for Recruitment Applicant</description>
+    <description>Published job list with "Find your next role" search card for Recruitment Applicant</description>
     <targets>
         <target>lightningCommunity__Page</target>
         <target>lightningCommunity__Default</target>
@@ -29,6 +29,12 @@
                 type="String"
                 label="Page Subtitle"
                 default="Search open roles by name and apply."
+            />
+            <property
+                name="companyName"
+                type="String"
+                label="Agency Name"
+                default="Government of the Future"
             />
         </targetConfig>
     </targetConfigs>

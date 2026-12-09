@@ -1,72 +1,137 @@
 <template>
     <div class="tm-rh">
-        <section class="tm-rh__company" aria-labelledby="tm-rh-company-heading">
-            <p class="tm-rh__eyebrow">About us</p>
-            <h2 id="tm-rh-company-heading" class="tm-rh__title">{companyName}</h2>
-            <p class="tm-rh__tagline">A federal services entity</p>
-            <p class="tm-rh__lead">
-                Government of the Future designs and delivers shared services that help federal agencies
-                hire talent, modernize operations, and serve the American public with speed and accountability.
-            </p>
-            <div class="tm-rh__company-grid">
-                <div class="tm-rh__stat">
-                    <span class="tm-rh__stat-value">40+</span>
-                    <span class="tm-rh__stat-label">Federal partners</span>
+        <!-- 1. Featured openings -->
+        <section class="tm-rh__section tm-rh__section--first" aria-labelledby="tm-rh-jobs-heading">
+            <div class="tm-rh__section-head">
+                <div>
+                    <p class="tm-rh__eyebrow">Open positions</p>
+                    <h2 id="tm-rh-jobs-heading" class="tm-rh__title">Featured openings</h2>
                 </div>
-                <div class="tm-rh__stat">
-                    <span class="tm-rh__stat-value">18k+</span>
-                    <span class="tm-rh__stat-label">Civil servants supported</span>
-                </div>
-                <div class="tm-rh__stat">
-                    <span class="tm-rh__stat-value">Nationwide</span>
-                    <span class="tm-rh__stat-label">Mission coverage</span>
-                </div>
+                <a class="tm-rh__link" href={jobsHref}>
+                    View all openings<span aria-hidden="true"> →</span>
+                </a>
             </div>
-            <p class="tm-rh__body">
-                As a federal services organization, we operate at the intersection of policy, technology, and workforce.
-                Our teams build secure platforms, advise agencies on hiring and retention, and run mission-support programs
-                that reduce duplication across government. Careers here mean public impact at scale — with clear purpose,
-                rigorous standards, and room to grow.
-            </p>
-            <a class="tm-rh__cta" href={jobsHref}>Browse federal openings →</a>
+
+            <template if:true={jobsLoading}>
+                <ul class="tm-rh__jobs" aria-hidden="true">
+                    <li class="tm-rh__job tm-rh__job--skeleton"></li>
+                    <li class="tm-rh__job tm-rh__job--skeleton"></li>
+                    <li class="tm-rh__job tm-rh__job--skeleton"></li>
+                </ul>
+            </template>
+
+            <template if:true={hasFeaturedJobs}>
+                <ul class="tm-rh__jobs">
+                    <template for:each={featuredJobs} for:item="job">
+                        <li key={job.id} class="tm-rh__job-item">
+                            <a class="tm-rh__job" href={job.href}>
+                                <span class="tm-rh__job-meta">{job.meta}</span>
+                                <span class="tm-rh__job-title">{job.title}</span>
+                                <span class="tm-rh__job-facts">
+                                    <template if:true={job.salaryRange}>
+                                        <span class="tm-rh__job-salary">{job.salaryRange}</span>
+                                    </template>
+                                    <template if:true={job.closeLabel}>
+                                        <span class="tm-rh__job-close">{job.closeLabel}</span>
+                                    </template>
+                                </span>
+                                <span class="tm-rh__job-cta">
+                                    View role<span aria-hidden="true"> →</span>
+                                </span>
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template if:true={showJobsEmpty}>
+                <p class="tm-rh__empty">
+                    No positions are posted right now. New roles are added regularly, so check back soon.
+                </p>
+            </template>
         </section>
 
-        <section class="tm-rh__leadership" aria-labelledby="tm-rh-leadership-heading">
-            <p class="tm-rh__eyebrow">Leadership</p>
-            <h2 id="tm-rh-leadership-heading" class="tm-rh__title">Agency executive leadership</h2>
-            <p class="tm-rh__lead tm-rh__lead--tight">
-                Click a card to flip it and read each leader’s federal background.
-            </p>
+        <!-- 2. Track applications (signed-in only) -->
+        <template if:false={isGuestUser}>
+            <section class="tm-rh__track" aria-label="Your applications">
+                <div>
+                    <p class="tm-rh__track-title">Already applied?</p>
+                    <p class="tm-rh__track-sub">See the status of every application in one place.</p>
+                </div>
+                <a class="tm-rh__btn tm-rh__btn--secondary" href={applicationsHref}>Track my applications</a>
+            </section>
+        </template>
 
-            <ul class="tm-rh__cards" role="list">
+        <!-- 3. How hiring works -->
+        <section class="tm-rh__section" aria-labelledby="tm-rh-steps-heading">
+            <p class="tm-rh__eyebrow">Hiring process</p>
+            <h2 id="tm-rh-steps-heading" class="tm-rh__title">How hiring works</h2>
+            <ol class="tm-rh__steps">
+                <template for:each={steps} for:item="s">
+                    <li key={s.n} class="tm-rh__step">
+                        <span class="tm-rh__step-n" aria-hidden="true">{s.n}</span>
+                        <span class="tm-rh__step-title">{s.title}</span>
+                        <span class="tm-rh__step-body">{s.body}</span>
+                    </li>
+                </template>
+            </ol>
+        </section>
+
+        <!-- 4. About -->
+        <section class="tm-rh__section tm-rh__about" aria-labelledby="tm-rh-company-heading">
+            <div class="tm-rh__about-copy">
+                <p class="tm-rh__eyebrow">About us</p>
+                <h2 id="tm-rh-company-heading" class="tm-rh__title">{companyName}</h2>
+                <p class="tm-rh__lead">
+                    We design and deliver shared services that help federal agencies hire talent, modernize
+                    operations, and serve the public with speed and accountability. Careers here mean public
+                    impact at scale, with clear purpose, rigorous standards, and room to grow.
+                </p>
+                <a class="tm-rh__btn tm-rh__btn--primary" href={jobsHref}>Browse open positions</a>
+            </div>
+            <dl class="tm-rh__stats">
+                <div class="tm-rh__stat">
+                    <dt class="tm-rh__stat-label">Federal partners</dt>
+                    <dd class="tm-rh__stat-value">40+</dd>
+                </div>
+                <div class="tm-rh__stat">
+                    <dt class="tm-rh__stat-label">Civil servants supported</dt>
+                    <dd class="tm-rh__stat-value">18k+</dd>
+                </div>
+                <div class="tm-rh__stat">
+                    <dt class="tm-rh__stat-label">Mission coverage</dt>
+                    <dd class="tm-rh__stat-value">Nationwide</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- 5. Leadership -->
+        <section class="tm-rh__section" aria-labelledby="tm-rh-leadership-heading">
+            <p class="tm-rh__eyebrow">Leadership</p>
+            <h2 id="tm-rh-leadership-heading" class="tm-rh__title">Executive leadership</h2>
+            <ul class="tm-rh__leaders">
                 <template for:each={leaders} for:item="leader">
-                    <li key={leader.id} class="tm-rh__card-item">
+                    <li key={leader.id} class={leader.cardClass}>
+                        <div class="tm-rh__leader-top">
+                            <span class={leader.avatarClass} aria-hidden="true">{leader.initials}</span>
+                            <div>
+                                <h3 class="tm-rh__leader-name">{leader.name}</h3>
+                                <p class="tm-rh__leader-role">{leader.role}</p>
+                            </div>
+                        </div>
+                        <p class="tm-rh__leader-summary">{leader.summary}</p>
+                        <template if:true={leader.isOpen}>
+                            <p class="tm-rh__leader-bio" id={leader.bioId}>{leader.background}</p>
+                        </template>
                         <button
                             type="button"
-                            class={leader.cardClass}
+                            class="tm-rh__leader-toggle"
                             data-id={leader.id}
-                            aria-pressed={leader.ariaPressed}
-                            aria-label={leader.name}
-                            title={leader.hint}
-                            onclick={handleFlip}
-                            onkeydown={handleKeydown}
+                            aria-expanded={leader.ariaExpanded}
+                            aria-controls={leader.bioId}
+                            onclick={handleToggle}
                         >
-                            <span class="tm-rh__card-inner">
-                                <span class={leader.faceClass}>
-                                    <span class="tm-rh__avatar" aria-hidden="true">{leader.initials}</span>
-                                    <span class="tm-rh__role-badge">{leader.shortRole}</span>
-                                    <span class="tm-rh__person-name">{leader.name}</span>
-                                    <span class="tm-rh__person-role">{leader.role}</span>
-                                    <span class="tm-rh__person-summary">{leader.summary}</span>
-                                    <span class="tm-rh__flip-hint">Click to flip</span>
-                                </span>
-                                <span class="tm-rh__back">
-                                    <span class="tm-rh__back-role">{leader.shortRole}</span>
-                                    <span class="tm-rh__back-name">{leader.name}</span>
-                                    <span class="tm-rh__back-bio">{leader.background}</span>
-                                    <span class="tm-rh__flip-hint">Click to flip back</span>
-                                </span>
-                            </span>
+                            {leader.toggleLabel}<span class="tm-rh__sr-only"> about {leader.name}</span>
                         </button>
                     </li>
                 </template>

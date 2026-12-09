@@ -205,16 +205,90 @@ private class TM_PortalServicesTest {
         Test.stopTest();
     }
 
+    private static Id newPublishedReq() {
+        Job_Requisition__c r = new Job_Requisition__c(
+            Publishing_Status__c = 'Published',
+            Job_Title__c         = 'Apply Wizard Test Role'
+        );
+        insert r;
+        return r.Id;
+    }
+
+    private static Id submitAsAdmin(Id jobId) {
+        return TM_CareersService.submitApplication(
+            jobId, 'Career Site', null,
+            'I am a strong fit for this role.', 'Yes',
+            'resume.pdf', EncodingUtil.base64Encode(Blob.valueOf('%PDF-1.4 test resume'))
+        );
+    }
+
     @IsTest
-    static void getMyApplications_throwsForGuestUser() {
+    static void submitApplication_happyPath_createsAppAndResumeFile() {
+        Id jobId = newPublishedReq();
+        Test.startTest();
+        Id appId = submitAsAdmin(jobId);
+        Test.stopTest();
+
+        Job_Application__c app = [
+            SELECT Status__c, Source__c, Cover_Letter__c, US_Citizen__c, Applicant__c
+            FROM   Job_Application__c WHERE Id = :appId
+        ];
+        System.assertEquals('Submitted', app.Status__c);
+        System.assertEquals('Career Site', app.Source__c);
+        System.assertEquals('Yes', app.US_Citizen__c);
+        System.assert(app.Cover_Letter__c.contains('strong fit'));
+        System.assertNotEquals(null, app.Applicant__c, 'Admin should resolve to a Person Account');
+        System.assertEquals(1,
+            [SELECT COUNT() FROM ContentDocumentLink WHERE LinkedEntityId = :appId],
+            'Resume should be attached as a File');
+    }
+
+    @IsTest
+    static void submitApplication_duplicateBlocked() {
+        Id jobId = newPublishedReq();
+        submitAsAdmin(jobId);
         Test.startTest();
         try {
-            TM_CareersService.getMyApplications();
-            System.assert(false, 'Expected AuraHandledException');
+            submitAsAdmin(jobId);
+            System.assert(false, 'Expected duplicate application to be blocked');
         } catch (AuraHandledException e) {
             System.assert(e.getMessage() != null);
         }
         Test.stopTest();
+        System.assertEquals(1,
+            [SELECT COUNT() FROM Job_Application__c WHERE Job_Requisition__c = :jobId]);
+    }
+
+    @IsTest
+    static void hasOpenApplication_falseBeforeSubmit_trueAfterSubmit() {
+        Id jobId = newPublishedReq();
+        Integer accountsBefore = [SELECT COUNT() FROM Account];
+        Test.startTest();
+        System.assertEquals(false, TM_CareersService.hasOpenApplication(jobId));
+        System.assertEquals(accountsBefore, [SELECT COUNT() FROM Account],
+            'hasOpenApplication must not create records');
+        submitAsAdmin(jobId);
+        System.assertEquals(true, TM_CareersService.hasOpenApplication(jobId));
+        System.assertEquals(false, TM_CareersService.hasOpenApplication(null));
+        Test.stopTest();
+    }
+
+    @IsTest
+    static void getMyApplications_adminSeesOwnSubmittedApplication() {
+        // Internal (admin) users resolve to a Person Account by email, so
+        // My Applications returns what they submitted via the site.
+        Id jobId = newPublishedReq();
+        Id appId = submitAsAdmin(jobId);
+        Test.startTest();
+        List<TM_CareersService.ApplicationSummary> apps = TM_CareersService.getMyApplications();
+        Test.stopTest();
+        Boolean found = false;
+        for (TM_CareersService.ApplicationSummary s : apps) {
+            if (s.id == appId) {
+                found = true;
+            }
+        }
+        System.assert(found, 'Admin should see the application they submitted');
     }
 
     @IsTest

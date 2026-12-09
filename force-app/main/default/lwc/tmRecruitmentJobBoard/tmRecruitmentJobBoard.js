@@ -1,4 +1,5 @@
 import { LightningElement, api, wire, track } from 'lwc';
+import { CurrentPageReference } from 'lightning/navigation';
 import getPublishedJobs from '@salesforce/apex/TM_CareersService.getPublishedJobs';
 
 const DEBOUNCE_MS = 200;
@@ -8,6 +9,7 @@ export default class TmRecruitmentJobBoard extends LightningElement {
     @api detailBasePath = 'job-opening';
     @api pageTitle = 'Published Jobs';
     @api pageSubtitle = 'Search open roles by job title and apply.';
+    @api companyName = 'Government of the Future';
 
     @track nameFilter = '';
 
@@ -15,6 +17,28 @@ export default class TmRecruitmentJobBoard extends LightningElement {
     isLoading = true;
     hasError = false;
     _debounceTimer;
+    _prefillPending = false;
+
+    /** Supports deep links from Home: /job-board?q=<title> */
+    @wire(CurrentPageReference)
+    handlePageRef(pageRef) {
+        const q = pageRef && pageRef.state && pageRef.state.q;
+        if (q && q !== this.nameFilter) {
+            this.nameFilter = q;
+            this._prefillPending = true;
+        }
+    }
+
+    renderedCallback() {
+        if (!this._prefillPending) {
+            return;
+        }
+        const input = this.template.querySelector('.tm-rjb__input');
+        if (input) {
+            input.value = this.nameFilter;
+            this._prefillPending = false;
+        }
+    }
 
     @wire(getPublishedJobs, { searchKey: '', department: '', location: '' })
     wiredJobs({ error, data }) {
@@ -58,12 +82,22 @@ export default class TmRecruitmentJobBoard extends LightningElement {
         });
     }
 
+    get hasTotal() {
+        return !this.isLoading && !this.hasError && this._allJobs.length > 0;
+    }
+
+    get totalLabel() {
+        const n = this._allJobs.length;
+        return n === 1 ? '1 position' : `${n} positions`;
+    }
+
     get resultCountLabel() {
         const n = this.jobs.length;
-        if (n === 1) {
-            return '1 job';
+        const noun = n === 1 ? 'job' : 'jobs';
+        if (this.hasActiveFilter) {
+            return `Showing ${n} of ${this._allJobs.length} jobs`;
         }
-        return `${n} jobs`;
+        return `${n} ${noun}`;
     }
 
     get hasActiveFilter() {
@@ -98,9 +132,16 @@ export default class TmRecruitmentJobBoard extends LightningElement {
         }, DEBOUNCE_MS);
     }
 
+    handleSearchSubmit(event) {
+        event.preventDefault();
+        window.clearTimeout(this._debounceTimer);
+        const input = this.template.querySelector('.tm-rjb__input');
+        this.nameFilter = input ? input.value : this.nameFilter;
+    }
+
     handleClear() {
         this.nameFilter = '';
-        const input = this.template.querySelector('#tm-recruitment-job-title');
+        const input = this.template.querySelector('.tm-rjb__input');
         if (input) {
             input.value = '';
             input.focus();

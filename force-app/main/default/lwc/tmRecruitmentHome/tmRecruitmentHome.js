@@ -1,4 +1,6 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
+import getPublishedJobs from '@salesforce/apex/TM_CareersService.getPublishedJobs';
+import isGuest from '@salesforce/user/isGuest';
 
 const LEADERS = [
     {
@@ -42,47 +44,99 @@ const LEADERS = [
     }
 ];
 
+
+const FEATURED_COUNT = 3;
+
+const STEPS = [
+    { n: 1, title: 'Apply', body: 'Upload your resume, add a cover letter, and submit in a few minutes.' },
+    { n: 2, title: 'Interview', body: 'A recruiter reviews your application and schedules interviews with the team.' },
+    { n: 3, title: 'Offer', body: 'Selected candidates receive an offer to review and accept online.' },
+    { n: 4, title: 'Onboard', body: 'We welcome you aboard with benefits enrollment and a clear first-week plan.' }
+];
+
 export default class TmRecruitmentHome extends LightningElement {
     @api jobsPath = 'job-board';
+    @api detailPath = 'job-opening';
+    @api applicationsPath = 'tm-applications';
     @api companyName = 'Government of the Future';
 
-    @track flippedIds = [];
+    @track openIds = [];
+
+    steps = STEPS;
+    jobs = [];
+    jobsLoading = true;
+    jobsError = false;
+
+    @wire(getPublishedJobs, { searchKey: '', department: '', location: '' })
+    wiredJobs({ data, error }) {
+        if (data) {
+            this.jobs = data;
+            this.jobsError = false;
+            this.jobsLoading = false;
+        } else if (error) {
+            this.jobs = [];
+            this.jobsError = true;
+            this.jobsLoading = false;
+        }
+    }
+
+    get isGuestUser() {
+        return isGuest;
+    }
+
+    get featuredJobs() {
+        const base = this._communityBase();
+        const detail = (this.detailPath || 'job-opening').replace(/^\//, '');
+        return this.jobs.slice(0, FEATURED_COUNT).map((job) => ({
+            id: job.id,
+            title: job.jobTitle || job.name,
+            meta: [job.department, job.location, job.employmentType].filter(Boolean).join(' · ') || job.requisitionNumber,
+            salaryRange: job.salaryRange,
+            closeLabel: job.closeDate ? `Closes ${job.closeDate}` : '',
+            href: `${base}/${detail}?recordId=${encodeURIComponent(job.id)}`
+        }));
+    }
+
+    get hasFeaturedJobs() {
+        return !this.jobsLoading && this.jobs.length > 0;
+    }
+
+    get showJobsEmpty() {
+        return !this.jobsLoading && this.jobs.length === 0;
+    }
 
     get jobsHref() {
         return `${this._communityBase()}/${(this.jobsPath || 'job-board').replace(/^\//, '')}`;
     }
 
+    get applicationsHref() {
+        return `${this._communityBase()}/${(this.applicationsPath || 'tm-applications').replace(/^\//, '')}`;
+    }
+
     get leaders() {
-        const flipped = new Set(this.flippedIds);
+        const open = new Set(this.openIds);
         return LEADERS.map((leader) => {
-            const isFlipped = flipped.has(leader.id);
+            const isOpen = open.has(leader.id);
             return {
                 ...leader,
-                cardClass: `tm-rh__card tm-rh__card--${leader.accent}${isFlipped ? ' tm-rh__card--flipped' : ''}`,
-                faceClass: `tm-rh__face tm-rh__face--${leader.accent}`,
-                ariaPressed: isFlipped ? 'true' : 'false',
-                hint: isFlipped ? 'Click to flip back' : 'Click to read background'
+                isOpen,
+                bioId: `tm-rh-bio-${leader.id}`,
+                cardClass: `tm-rh__leader${isOpen ? ' tm-rh__leader--open' : ''}`,
+                avatarClass: `tm-rh__avatar tm-rh__avatar--${leader.accent}`,
+                ariaExpanded: isOpen ? 'true' : 'false',
+                toggleLabel: isOpen ? 'Hide background' : 'Read background'
             };
         });
     }
 
-    handleFlip(event) {
+    handleToggle(event) {
         const id = event.currentTarget.dataset.id;
         if (!id) {
             return;
         }
-        if (this.flippedIds.includes(id)) {
-            this.flippedIds = this.flippedIds.filter((x) => x !== id);
-        } else {
-            this.flippedIds = [...this.flippedIds, id];
-        }
-    }
-
-    handleKeydown(event) {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            this.handleFlip(event);
-        }
+        this.openIds = this.openIds.includes(id)
+            ? this.openIds.filter((x) => x !== id)
+            : [...this.openIds, id];
     }
 
     _communityBase() {
@@ -91,6 +145,9 @@ export default class TmRecruitmentHome extends LightningElement {
             const idx = path.indexOf('/s/');
             if (idx >= 0) {
                 return path.substring(0, idx + 2);
+            }
+            if (path.endsWith('/s')) {
+                return path;
             }
         } catch (e) {
             // ignore

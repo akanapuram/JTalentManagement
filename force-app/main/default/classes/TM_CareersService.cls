@@ -76,6 +76,46 @@ public with sharing class TM_CareersService {
         return null;
     }
 
+    /**
+     * Lookup-only variant of currentPersonAccountId(): never creates records,
+     * safe for cacheable reads. Returns null when no applicant account exists.
+     */
+    private static Id existingPersonAccountId() {
+        User u = [
+            SELECT ContactId, AccountId, Contact.AccountId, Email, UserType
+            FROM   User
+            WHERE  Id = :UserInfo.getUserId()
+        ];
+        if (u.ContactId != null && u.Contact.AccountId != null) {
+            return u.Contact.AccountId;
+        }
+        if (u.AccountId != null) {
+            return u.AccountId;
+        }
+        if (u.UserType == 'Standard') {
+            String emailKey = String.isNotBlank(u.Email)
+                ? u.Email
+                : ('tm-internal+' + String.valueOf(u.Id) + '@example.com');
+            List<Account> existing = [
+                SELECT Id FROM Account
+                WHERE  IsPersonAccount = true AND PersonEmail = :emailKey
+                LIMIT  1
+            ];
+            return existing.isEmpty() ? null : existing[0].Id;
+        }
+        return null;
+    }
+
+    private static Boolean hasOpenApplicationFor(Id accountId, Id jobId) {
+        return [
+            SELECT COUNT()
+            FROM   Job_Application__c
+            WHERE  Applicant__c = :accountId
+              AND  Job_Requisition__c = :jobId
+              AND  Status__c NOT IN ('Hired', 'Rejected', 'Withdrawn')
+        ] > 0;
+    }
+
     /** Person Account used when an internal user applies via Experience preview. */
     private static Id findOrCreateInternalApplicantAccount(User u) {
         String emailKey = String.isNotBlank(u.Email)
@@ -209,6 +249,22 @@ public with sharing class TM_CareersService {
         return toJobListing(reqs[0]);
     }
 
+    /**
+     * True when the current user already has an open (not Hired/Rejected/
+     * Withdrawn) application for the job. Read-only; never creates records.
+     */
+    @AuraEnabled(cacheable=true)
+    public static Boolean hasOpenApplication(Id jobId) {
+        if (jobId == null) {
+            return false;
+        }
+        Id accountId = existingPersonAccountId();
+        if (accountId == null) {
+            return false;
+        }
+        return hasOpenApplicationFor(accountId, jobId);
+    }
+
     // ─── My Applications ─────────────────────────────────────────────────────
 
     /**
@@ -311,15 +367,7 @@ public with sharing class TM_CareersService {
         }
 
         // Block duplicate open applications
-        List<Job_Application__c> existing = [
-            SELECT Id
-            FROM   Job_Application__c
-            WHERE  Applicant__c = :accountId
-              AND  Job_Requisition__c = :jobId
-              AND  Status__c NOT IN ('Hired', 'Rejected', 'Withdrawn')
-            LIMIT  1
-        ];
-        if (!existing.isEmpty()) {
+        if (hasOpenApplicationFor(accountId, jobId)) {
             throw new AuraHandledException(
                 'You already have an open application for this position.'
             );

@@ -3,7 +3,7 @@
     <apiVersion>62.0</apiVersion>
     <isExposed>true</isExposed>
     <masterLabel>TM Recruitment Home</masterLabel>
-    <description>Recruitment Applicant home: company overview and leadership flip cards</description>
+    <description>Recruitment Applicant home: job search, featured openings, hiring steps, about, leadership</description>
     <targets>
         <target>lightningCommunity__Page</target>
         <target>lightningCommunity__Default</target>
@@ -12,6 +12,8 @@
     <targetConfigs>
         <targetConfig targets="lightningCommunity__Default">
             <property name="jobsPath" type="String" label="Jobs Board Path" default="job-board"/>
+            <property name="detailPath" type="String" label="Job Detail Path" default="job-opening"/>
+            <property name="applicationsPath" type="String" label="My Applications Path" default="tm-applications"/>
             <property name="companyName" type="String" label="Agency Name" default="Government of the Future"/>
         </targetConfig>
     </targetConfigs>

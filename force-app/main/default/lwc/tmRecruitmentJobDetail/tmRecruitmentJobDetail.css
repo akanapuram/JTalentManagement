@@ -258,12 +258,40 @@
     gap: 0.5rem;
 }
 
+.tm-rjd__step-item {
+    min-width: 0;
+}
+
 .tm-rjd__step {
     display: flex;
     align-items: center;
     gap: 0.45rem;
+    width: 100%;
     min-width: 0;
+    padding: 0.35rem 0.5rem 0.35rem 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: none;
+    font: inherit;
+    text-align: left;
     color: var(--tm-rjd-muted);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.tm-rjd__step:hover:not(:disabled) {
+    background: var(--tm-rjd-accent-soft);
+}
+
+.tm-rjd__step:focus-visible {
+    outline: 2px solid var(--tm-rjd-accent);
+    outline-offset: 2px;
+}
+
+.tm-rjd__step--locked,
+.tm-rjd__step:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
 
 .tm-rjd__step-index {
@@ -290,6 +318,8 @@
 
 .tm-rjd__step--active {
     color: var(--tm-rjd-ink);
+    border-color: rgba(11, 107, 203, 0.35);
+    background: var(--tm-rjd-accent-soft);
 }
 
 .tm-rjd__step--active .tm-rjd__step-index {
@@ -811,4 +841,30 @@
         padding-left: 2.5rem;
         padding-right: 2.5rem;
     }
+}
+
+/* ── Apply UX hardening ───────────────────────────────────────────── */
+.tm-rjd__wizard-title:focus,
+.tm-rjd__success-title:focus,
+.tm-rjd__apply-error:focus {
+    outline: none;
+}
+.tm-rjd__wizard-title:focus-visible,
+.tm-rjd__success-title:focus-visible,
+.tm-rjd__apply-error:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.tm-rjd__hint--soft {
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+.tm-rjd__success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1rem;
 }

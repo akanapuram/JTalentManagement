@@ -2,9 +2,13 @@ import { LightningElement, api, wire, track } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import getJobDetail from '@salesforce/apex/TM_CareersService.getJobDetail';
 import submitApplication from '@salesforce/apex/TM_CareersService.submitApplication';
+import hasOpenApplication from '@salesforce/apex/TM_CareersService.hasOpenApplication';
+import { refreshApex } from '@salesforce/apex';
 import isGuest from '@salesforce/user/isGuest';
 
 const MAX_RESUME_BYTES = 2 * 1024 * 1024;
+const SHORT_COVER_LETTER = 50;
+const STEP_LABELS = { 1: 'Resume', 2: 'Cover letter', 3: 'Citizenship', 4: 'Review' };
 const STEP_COPY = {
     1: {
         title: 'Attach your resume',
@@ -47,6 +51,10 @@ export default class TmRecruitmentJobDetail extends LightningElement {
     usCitizen;
     isDragging = false;
 
+    alreadyApplied = false;
+    _openAppWire;
+    _pendingFocus;
+
     @wire(CurrentPageReference)
     handlePageRef(pageRef) {
         const fromState = pageRef && pageRef.state && pageRef.state.recordId;
@@ -77,6 +85,34 @@ export default class TmRecruitmentJobDetail extends LightningElement {
                 (error.body && error.body.message) || 'Unable to load this job.';
             this.job = undefined;
         }
+    }
+
+    @wire(hasOpenApplication, { jobId: '$effectiveRecordId' })
+    wiredOpenApp(result) {
+        this._openAppWire = result;
+        if (result.data !== undefined) {
+            this.alreadyApplied = result.data === true;
+        }
+    }
+
+    renderedCallback() {
+        // Textarea value binding doesn't repopulate on re-render; sync it manually
+        const cover = this.template.querySelector('textarea[data-id="cover"]');
+        if (cover && cover.value !== (this.coverLetter || '')) {
+            cover.value = this.coverLetter || '';
+        }
+        if (!this._pendingFocus) {
+            return;
+        }
+        const el = this.template.querySelector(`[data-focus="${this._pendingFocus}"]`);
+        if (el) {
+            el.focus();
+            this._pendingFocus = undefined;
+        }
+    }
+
+    _focusLater(key) {
+        this._pendingFocus = key;
     }
 
     get hasJob() {
@@ -125,7 +161,23 @@ export default class TmRecruitmentJobDetail extends LightningElement {
     }
 
     get showApplyStart() {
-        return !isGuest && !!this.effectiveRecordId && this.hasJob && !this.applicationId && !this.wizardOpen;
+        return (
+            !isGuest &&
+            !!this.effectiveRecordId &&
+            this.hasJob &&
+            !this.applicationId &&
+            !this.wizardOpen &&
+            !this.alreadyApplied
+        );
+    }
+
+    get showAlreadyApplied() {
+        return !isGuest && this.hasJob && this.alreadyApplied && !this.applicationId;
+    }
+
+    get coverLetterTooShort() {
+        const len = (this.coverLetter || '').trim().length;
+        return len > 0 && len < SHORT_COVER_LETTER;
     }
 
     get showWizard() {
@@ -145,10 +197,6 @@ export default class TmRecruitmentJobDetail extends LightningElement {
         return this.step === 2 || this.step === 3;
     }
 
-    get disableMidNext() {
-        return this.step === 2 ? this.disableStep2Next : this.disableStep3Next;
-    }
-
     get stepTitle() {
         return (STEP_COPY[this.step] || {}).title || 'Apply';
     }
@@ -158,14 +206,50 @@ export default class TmRecruitmentJobDetail extends LightningElement {
     }
 
     get progressStyle() {
-        const pct = Math.round(((this.step - 1) / 3) * 100);
-        return `width:${pct}%`;
+        const done = [1, 2, 3].filter((n) => this._isStepComplete(n)).length;
+        return `width:${Math.round((done / 3) * 100)}%`;
     }
 
-    get step1Class() { return this._stepClass(1); }
-    get step2Class() { return this._stepClass(2); }
-    get step3Class() { return this._stepClass(3); }
-    get step4Class() { return this._stepClass(4); }
+    get allStepsComplete() {
+        return this._isStepComplete(1) && this._isStepComplete(2) && this._isStepComplete(3);
+    }
+
+    get stepItems() {
+        const reviewReady = this.allStepsComplete;
+        return [1, 2, 3, 4].map((n) => {
+            const active = this.step === n;
+            const complete = n < 4 && this._isStepComplete(n);
+            const locked = n === 4 && !reviewReady;
+            const cls = ['tm-rjd__step'];
+            if (active) cls.push('tm-rjd__step--active');
+            if (complete) cls.push('tm-rjd__step--done');
+            if (locked) cls.push('tm-rjd__step--locked');
+            let state = complete ? 'complete' : 'not started';
+            if (n === 4) state = locked ? 'available after the first three steps are complete' : 'ready';
+            return {
+                n,
+                label: STEP_LABELS[n],
+                badge: complete && !active ? '✓' : String(n),
+                cls: cls.join(' '),
+                locked,
+                ariaCurrent: active ? 'step' : null,
+                ariaLabel: `Step ${n}: ${STEP_LABELS[n]}, ${state}`,
+                title: locked ? 'Complete resume, cover letter, and citizenship to review' : STEP_LABELS[n]
+            };
+        });
+    }
+
+    _isStepComplete(n) {
+        if (n === 1) return !!this.resumeBase64;
+        if (n === 2) return !!(this.coverLetter && this.coverLetter.trim());
+        if (n === 3) return this.usCitizen === 'Yes' || this.usCitizen === 'No';
+        return false;
+    }
+
+    _firstIncompleteStep() {
+        return [1, 2, 3].find((n) => !this._isStepComplete(n));
+    }
+
 
     get isCitizenYes() { return this.usCitizen === 'Yes'; }
     get isCitizenNo() { return this.usCitizen === 'No'; }
@@ -206,47 +290,62 @@ export default class TmRecruitmentJobDetail extends LightningElement {
         return `${len.toLocaleString()} / 32,000`;
     }
 
-    get disableStep1Next() { return !this.resumeBase64; }
-    get disableStep2Next() { return !(this.coverLetter && this.coverLetter.trim()); }
-    get disableStep3Next() { return this.usCitizen !== 'Yes' && this.usCitizen !== 'No'; }
 
     startWizard() {
         this.wizardOpen = true;
         this.step = 1;
         this.applyError = undefined;
+        this._focusLater('step-heading');
     }
 
     cancelWizard() {
         this.resetWizardState(false);
+        this._focusLater('start-btn');
+    }
+
+    _setError(message) {
+        this.applyError = message;
+        this._focusLater('apply-error');
     }
 
     goNext() {
         this.applyError = undefined;
-        if (this.step === 1 && !this.resumeBase64) {
-            this.applyError = 'Please attach your resume to continue.';
+        if (this.step === 3) {
+            this._goToReview();
             return;
         }
-        if (this.step === 2 && !(this.coverLetter && this.coverLetter.trim())) {
-            this.applyError = 'Please enter a cover letter to continue.';
+        this.step = Math.min(3, this.step + 1);
+        this._focusLater('step-heading');
+    }
+
+    _goToReview() {
+        const missing = this._firstIncompleteStep();
+        if (missing) {
+            this.step = missing;
+            this._setError(`Please complete ${STEP_LABELS[missing].toLowerCase()} before reviewing your application.`);
             return;
         }
-        if (this.step === 3 && this.usCitizen !== 'Yes' && this.usCitizen !== 'No') {
-            this.applyError = 'Please select Yes or No.';
-            return;
-        }
-        this.step = Math.min(4, this.step + 1);
+        this.step = 4;
+        this._focusLater('step-heading');
     }
 
     goBack() {
         this.applyError = undefined;
         this.step = Math.max(1, this.step - 1);
+        this._focusLater('step-heading');
     }
 
     jumpToStep(event) {
         const next = Number(event.currentTarget.dataset.step);
-        if (next >= 1 && next <= 4) {
+        if (next === 4) {
+            this.applyError = undefined;
+            this._goToReview();
+            return;
+        }
+        if (next >= 1 && next <= 3) {
             this.applyError = undefined;
             this.step = next;
+            this._focusLater('step-heading');
         }
     }
 
@@ -303,10 +402,15 @@ export default class TmRecruitmentJobDetail extends LightningElement {
                 resumeBase64: this.resumeBase64
             });
             this.wizardOpen = false;
+            this._focusLater('success-heading');
+            if (this._openAppWire) {
+                refreshApex(this._openAppWire);
+            }
         } catch (e) {
-            this.applyError =
+            this._setError(
                 (e.body && e.body.message) ||
-                'Could not submit your application. Please try again.';
+                    'Could not submit your application. Please try again.'
+            );
         } finally {
             this.isSubmitting = false;
         }
@@ -335,14 +439,14 @@ export default class TmRecruitmentJobDetail extends LightningElement {
         }
         const allowed = /\.(pdf|doc|docx)$/i;
         if (!allowed.test(file.name)) {
-            this.applyError = 'Please upload a PDF, DOC, or DOCX file.';
+            this._setError('Please upload a PDF, DOC, or DOCX file.');
             if (inputEl) {
                 inputEl.value = '';
             }
             return;
         }
         if (file.size > MAX_RESUME_BYTES) {
-            this.applyError = 'Resume must be 2 MB or smaller.';
+            this._setError('Resume must be 2 MB or smaller.');
             if (inputEl) {
                 inputEl.value = '';
             }
@@ -357,20 +461,11 @@ export default class TmRecruitmentJobDetail extends LightningElement {
             this.resumeBase64 = comma >= 0 ? String(result).substring(comma + 1) : String(result);
         };
         reader.onerror = () => {
-            this.applyError = 'Could not read that file. Please try another resume.';
+            // Clear file state first so the error message is not wiped
             this.clearResume();
+            this._setError('Could not read that file. Please try another resume.');
         };
         reader.readAsDataURL(file);
-    }
-
-    _stepClass(n) {
-        const classes = ['tm-rjd__step'];
-        if (this.step === n) {
-            classes.push('tm-rjd__step--active');
-        } else if (this.step > n) {
-            classes.push('tm-rjd__step--done');
-        }
-        return classes.join(' ');
     }
 
     _formatBytes(bytes) {
