@@ -25,6 +25,23 @@
 - Scope was **admin user only**: guest, community users, profiles and permission sets were not touched.
 - Admin site login for testing: `/servlet/networks/switch?networkId=0DBfj000005E9Ln&startURL=/s/job-opening?recordId=<id>`
 
+## Realistic data set — 2026-12-09
+- **Removed UAT residue:** 8 test person accounts (6 duplicate "UAT Candidate" hired into 6 jobs, Neg UAT, Share Inline) and their 8 apps, 7 offers, 1 interview, 6 employment records.
+  - Backup CSVs are in the MeshMesh workspace (`data_backup/`); records are in the Recycle Bin for 15 days.
+  - ⚠️ `security_uat_checks.apex` / `run_extended_negative_uat.sh` recreate test records on every run; delete them afterwards.
+- **`scripts/apex/seed_realistic_pipeline.apex`** (idempotent):
+  - Enriched 9 requisitions (budget, close date).
+  - Added 3 requisitions: Grants Management Specialist (Draft), Senior PM – IT Modernization (In Review), Communications Specialist (Closed, filled).
+  - Added 16 candidates and 17 applications. Interviews, offers and hires went through the real triggers and conversion.
+  - Resulting statuses: Submitted 7, Screening 3, Interview 4, Offer 3 (1 Pending Approval, 2 Extended), Hired 2 (Employment History + TM_Employee), Rejected 1, Withdrawn 2.
+  - Applicants use the `PersonAccount` record type (fallback): `TM_Applicant` isn't available to the admin profile.
+- **`scripts/seed_resumes.py <org>`** attaches a resume PDF to every application without one and links it to the applicant. All 22 applications now have a resume.
+- **Average Weighted Score fix:** it now equals Σ(score×weight) / Σ(weight of *scored* interviews).
+  - New `Interview__c.Effective_Weight__c` (formula, BlankAsBlank) and `Job_Application__c.Scored_Weight_Total__c` (roll-up).
+  - Scheduled interviews no longer drag the average down.
+  - These new fields have no FLS assigned (they're used only by the formula).
+- **Audit:** 22 applications, 0 issues (resumes on app and applicant, statuses consistent with children, hires complete, every live requisition has applications).
+
 ## Recruiting data architecture & integrity — 2026-12-09
 **Graph:**
 - `Job_Requisition__c` 1─* `Job_Application__c`: Lookup, required, delete Restrict.

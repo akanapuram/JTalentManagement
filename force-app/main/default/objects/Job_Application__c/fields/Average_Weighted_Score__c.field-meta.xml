@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Average_Weighted_Score__c</fullName>
-    <description>Declarative average without Apex</description>
+    <description>Weighted average of scored interviews: sum(score x weight) / sum(weight of scored interviews). Unscored (scheduled) interviews are excluded.</description>
     <externalId>false</externalId>
-    <formula>IF(Interview_Count__c = 0, 0, Sum_Weighted_Scores__c / Interview_Count__c)</formula>
+    <formula>IF(Scored_Weight_Total__c = 0, 0, Sum_Weighted_Scores__c / Scored_Weight_Total__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Average Weighted Score</label>
     <precision>18</precision>
