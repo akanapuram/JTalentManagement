@@ -25,6 +25,34 @@
 - Scope was **admin user only**: guest, community users, profiles and permission sets were not touched.
 - Admin site login for testing: `/servlet/networks/switch?networkId=0DBfj000005E9Ln&startURL=/s/job-opening?recordId=<id>`
 
+## Recruiting data architecture & integrity — 2026-12-09
+**Graph:**
+- `Job_Requisition__c` 1─* `Job_Application__c`: Lookup, required, delete Restrict.
+- `Account (Person)` 1─* `Job_Application__c`: Lookup, required, delete Restrict.
+- `Job_Application__c` 1─* `Interview__c` / `Offer__c`: Master-Detail (cascade delete, sharing ControlledByParent, not reparentable).
+- `Account` 1─* `Employment_History__c`: MD, created on Offer Accepted.
+- **Files:** the resume ContentVersion's FirstPublishLocation = application, and it's also linked to the applicant Person Account (AllUsers).
+
+**Integrity layer** `TM_RecruitingIntegrity` (without sharing, bulk-safe, trigger-driven, so every entry point is covered):
+- One open application per applicant + requisition (also covers the `TM_Apply_for_Job` flow, which had no check).
+- No offers on Hired/Rejected/Withdrawn applications; max one active offer (Pending Approval/Extended/Accepted) per application.
+- Forward-only status roll-forward: Interview insert → app `Interview`; active Offer insert → app `Offer`. `Hired` is still set by `TM_EmployeeConversionService`.
+- Resume files also linked to the applicant Person Account (`TM_CareersService` + `scripts/apex/backfill_resume_links.apex`, already run).
+
+**Validation rules:**
+- `TM_Applicant_Must_Be_Person_Account`
+- `TM_No_New_Apps_On_Closed_Req`
+- `TM_Score_Required_When_Complete` (Interview)
+
+**Other changes:**
+- Applicant relationship label "Applicants" → "Job Applications".
+- Files related list added to `PersonAccount-TM Person Account Layout`.
+- Tests: `TM_RecruitingIntegrityTest` (9). All 45 tests pass; integrity class 95%.
+
+**Audit (2026-12-09):** no orphans, duplicates or status/offer mismatches.
+- Note: 6 Hired applications have no interview records (UAT data).
+- Replacement fields (Dept_Name__c, App_Source__c, …) don't exist in the schema (ghosts) and aren't used.
+
 ## Internal record pages — 2026-12-09 (Requisition / Application / Interview / Offer)
 - **Layouts:** sectioned (Overview, Compensation/Scoring, Materials/Feedback/Terms, System Information).
   - AutoNumber Name and formulas/rollups are Readonly; the org's Required fields are kept.

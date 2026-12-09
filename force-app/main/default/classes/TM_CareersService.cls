@@ -399,6 +399,8 @@ public with sharing class TM_CareersService {
         insert app;
 
         attachResume(app.Id, resumeFileName, resumeBase64);
+        // Keep the resume on the candidate's Person Account as well
+        TM_RecruitingIntegrity.linkFilesToApplicants(new Set<Id>{ app.Id });
         return app.Id;
     }
 

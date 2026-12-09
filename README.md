@@ -39,7 +39,8 @@ Person Account record types: `TM_Applicant`, `TM_Employee` (accepting an offer f
 | `TM_EmployeeConversionService` | Offer Accepted → Employment History + Hired + record-type flip |
 | `TM_EmploymentHistorySync` | Pushes title/salary onto the Account |
 | `TM_InterviewSharingService` | Shares interviews to the interviewer |
-| Triggers | `TM_InterviewTrigger`, `TM_OfferTrigger`, `TM_EmploymentHistoryTrigger` |
+| `TM_RecruitingIntegrity` | Trigger-level integrity: one open application per applicant+requisition, one active offer per application, no offers on closed applications, forward-only status roll-forward, resume linked to the applicant |
+| Triggers | `TM_JobApplicationTrigger`, `TM_InterviewTrigger`, `TM_OfferTrigger`, `TM_EmploymentHistoryTrigger` |
 
 ### Flows
 `TM_Apply_for_Job` (screen; object-page embed), `TM_Review_Offer`, `TM_Approve_Extend_Offer`, `TM_Benefit_Election`, `TM_Performance_Review_Checkin`, `TM_ServiceAppointment_Create_Interview` (record-triggered), `TM_Sync_Requisition_Published`.

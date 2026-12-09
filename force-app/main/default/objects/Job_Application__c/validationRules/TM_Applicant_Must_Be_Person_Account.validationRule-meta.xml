@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TM_Applicant_Must_Be_Person_Account</fullName>
+    <active>true</active>
+    <description>Applicants are Person Accounts (TM_Applicant / TM_Employee).</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Applicant__c)), NOT(Applicant__r.IsPersonAccount))</errorConditionFormula>
+    <errorDisplayField>Applicant__c</errorDisplayField>
+    <errorMessage>Applicant must be a person (Person Account), not a business account.</errorMessage>
+</ValidationRule>
