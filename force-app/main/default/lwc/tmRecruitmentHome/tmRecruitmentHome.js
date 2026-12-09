@@ -66,7 +66,6 @@ export default class TmRecruitmentHome extends LightningElement {
     jobs = [];
     jobsLoading = true;
     jobsError = false;
-    _query = '';
 
     @wire(getPublishedJobs, { searchKey: '', department: '', location: '' })
     wiredJobs({ data, error }) {
@@ -83,15 +82,6 @@ export default class TmRecruitmentHome extends LightningElement {
 
     get isGuestUser() {
         return isGuest;
-    }
-
-    get hasJobCount() {
-        return !this.jobsLoading && !this.jobsError && this.jobs.length > 0;
-    }
-
-    get jobCountLabel() {
-        const n = this.jobs.length;
-        return n === 1 ? '1 position' : `${n} positions`;
     }
 
     get featuredJobs() {
@@ -137,17 +127,6 @@ export default class TmRecruitmentHome extends LightningElement {
                 toggleLabel: isOpen ? 'Hide background' : 'Read background'
             };
         });
-    }
-
-    handleQueryInput(event) {
-        this._query = event.target.value || '';
-    }
-
-    handleSearch(event) {
-        event.preventDefault();
-        const q = this._query.trim();
-        const url = q ? `${this.jobsHref}?q=${encodeURIComponent(q)}` : this.jobsHref;
-        window.location.assign(url);
     }
 
     handleToggle(event) {

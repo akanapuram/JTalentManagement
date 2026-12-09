@@ -33,6 +33,7 @@
   - How hiring works (4 steps)
   - About + stats
   - Leadership cards with an accessible "Read background" disclosure (replaces flip cards)
+- **Update:** the "Find your next role" search card moved from Home to **Published Jobs** (`tmRecruitmentJobBoard`): live filter as you type, a Search jobs button, the total count, "Showing X of Y jobs" and Clear search. Home now starts at Featured openings.
 - `tmRecruitmentJobBoard` reads `?q=` to prefill its filter. Clear button selector fixed (`.tm-rjb__input`).
 - The banner (OmniStudio flexcard) and site header are unchanged. No Experience publish was needed.
 - Verified as admin: renders desktop and mobile, search → filtered board, toggle sets aria-expanded.

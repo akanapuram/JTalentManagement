@@ -46,6 +46,10 @@
     margin-top: 4rem;
 }
 
+.tm-rh__section--first {
+    margin-top: 2.5rem;
+}
+
 .tm-rh__section-head {
     display: flex;
     align-items: flex-end;
@@ -130,66 +134,9 @@
 }
 
 .tm-rh a:focus-visible,
-.tm-rh button:focus-visible,
-.tm-rh input:focus-visible {
+.tm-rh button:focus-visible {
     outline: 3px solid var(--tm-rh-accent);
     outline-offset: 2px;
-}
-
-/* ── 1. Search ──────────────────────────────────────────── */
-.tm-rh__search {
-    position: relative;
-    margin-top: -1.5rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    align-items: center;
-    gap: 1.5rem 2.5rem;
-    padding: 1.75rem 2rem;
-    background: var(--tm-rh-surface);
-    border: 1px solid var(--tm-rh-border);
-    border-radius: var(--tm-rh-radius);
-    box-shadow: var(--tm-rh-shadow);
-}
-
-.tm-rh__search-title {
-    margin: 0 0 0.25rem;
-    font-size: 1.375rem;
-    font-weight: 700;
-}
-
-.tm-rh__search-sub {
-    margin: 0;
-    color: var(--tm-rh-muted);
-}
-
-.tm-rh__search-sub strong {
-    color: var(--tm-rh-ink);
-}
-
-.tm-rh__search-form {
-    display: flex;
-    gap: 0.75rem;
-}
-
-.tm-rh__search-input {
-    flex: 1;
-    min-width: 0;
-    min-height: 2.875rem;
-    padding: 0 1rem;
-    font: inherit;
-    color: var(--tm-rh-ink);
-    background: var(--tm-rh-wash);
-    border: 1px solid var(--tm-rh-border);
-    border-radius: 0.5rem;
-}
-
-.tm-rh__search-input::placeholder {
-    color: #6b7a90;
-}
-
-.tm-rh__search-input:focus {
-    background: var(--tm-rh-surface);
-    border-color: var(--tm-rh-ink);
 }
 
 /* ── 2. Featured jobs ───────────────────────────────────── */
@@ -523,18 +470,9 @@
         padding: 0 1rem 3rem;
     }
 
-    .tm-rh__search,
     .tm-rh__about {
         grid-template-columns: 1fr;
         padding: 1.5rem;
-    }
-
-    .tm-rh__search {
-        margin-top: 1rem;
-    }
-
-    .tm-rh__search-form {
-        flex-direction: column;
     }
 
     .tm-rh__jobs,

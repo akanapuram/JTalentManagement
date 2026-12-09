@@ -1,34 +1,7 @@
 <template>
     <div class="tm-rh">
-        <!-- 1. Job search -->
-        <section class="tm-rh__search" aria-labelledby="tm-rh-search-heading">
-            <div class="tm-rh__search-copy">
-                <h2 id="tm-rh-search-heading" class="tm-rh__search-title">Find your next role</h2>
-                <p class="tm-rh__search-sub">
-                    <template if:true={hasJobCount}>
-                        <strong>{jobCountLabel}</strong> open now across {companyName}.
-                    </template>
-                    <template if:false={hasJobCount}>
-                        Search open positions across {companyName}.
-                    </template>
-                </p>
-            </div>
-            <form class="tm-rh__search-form" role="search" onsubmit={handleSearch}>
-                <label class="tm-rh__sr-only" for="tm-rh-q">Search jobs by title</label>
-                <input
-                    id="tm-rh-q"
-                    class="tm-rh__search-input"
-                    type="search"
-                    placeholder="Job title, e.g. Policy Advisor"
-                    autocomplete="off"
-                    oninput={handleQueryInput}
-                />
-                <button type="submit" class="tm-rh__btn tm-rh__btn--primary">Search jobs</button>
-            </form>
-        </section>
-
-        <!-- 2. Featured openings -->
-        <section class="tm-rh__section" aria-labelledby="tm-rh-jobs-heading">
+        <!-- 1. Featured openings -->
+        <section class="tm-rh__section tm-rh__section--first" aria-labelledby="tm-rh-jobs-heading">
             <div class="tm-rh__section-head">
                 <div>
                     <p class="tm-rh__eyebrow">Open positions</p>
@@ -78,7 +51,7 @@
             </template>
         </section>
 
-        <!-- 3. Track applications (signed-in only) -->
+        <!-- 2. Track applications (signed-in only) -->
         <template if:false={isGuestUser}>
             <section class="tm-rh__track" aria-label="Your applications">
                 <div>
@@ -89,7 +62,7 @@
             </section>
         </template>
 
-        <!-- 4. How hiring works -->
+        <!-- 3. How hiring works -->
         <section class="tm-rh__section" aria-labelledby="tm-rh-steps-heading">
             <p class="tm-rh__eyebrow">Hiring process</p>
             <h2 id="tm-rh-steps-heading" class="tm-rh__title">How hiring works</h2>
@@ -104,7 +77,7 @@
             </ol>
         </section>
 
-        <!-- 5. About -->
+        <!-- 4. About -->
         <section class="tm-rh__section tm-rh__about" aria-labelledby="tm-rh-company-heading">
             <div class="tm-rh__about-copy">
                 <p class="tm-rh__eyebrow">About us</p>
@@ -132,7 +105,7 @@
             </dl>
         </section>
 
-        <!-- 6. Leadership -->
+        <!-- 5. Leadership -->
         <section class="tm-rh__section" aria-labelledby="tm-rh-leadership-heading">
             <p class="tm-rh__eyebrow">Leadership</p>
             <h2 id="tm-rh-leadership-heading" class="tm-rh__title">Executive leadership</h2>

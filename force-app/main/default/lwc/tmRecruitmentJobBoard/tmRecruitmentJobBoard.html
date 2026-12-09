@@ -5,30 +5,46 @@
             <p class="tm-rjb__subtitle">{pageSubtitle}</p>
         </header>
 
-        <div class="tm-rjb__toolbar" role="search">
-            <label for="tm-recruitment-job-title" class="tm-rjb__label">Filter by job title</label>
-            <div class="tm-rjb__search-row">
+        <section class="tm-rjb__finder" aria-labelledby="tm-rjb-finder-heading">
+            <div class="tm-rjb__finder-copy">
+                <h2 id="tm-rjb-finder-heading" class="tm-rjb__finder-title">Find your next role</h2>
+                <p class="tm-rjb__finder-sub">
+                    <template if:true={hasTotal}>
+                        <strong>{totalLabel}</strong> open now across {companyName}.
+                    </template>
+                    <template if:false={hasTotal}>
+                        Search open positions across {companyName}.
+                    </template>
+                </p>
+            </div>
+            <form class="tm-rjb__finder-form" role="search" onsubmit={handleSearchSubmit}>
+                <label for="tm-recruitment-job-title" class="tm-rjb__sr-only">Search jobs by title</label>
                 <input
                     id="tm-recruitment-job-title"
                     class="tm-rjb__input"
                     type="search"
-                    placeholder="e.g. Software Engineer II"
+                    placeholder="Job title, e.g. Policy Advisor"
+                    autocomplete="off"
                     aria-controls="tm-rjb-results"
                     aria-describedby="tm-rjb-count"
                     oninput={handleNameInput}
                 />
-                <template if:true={hasActiveFilter}>
-                    <button type="button" class="tm-rjb__clear" onclick={handleClear}>
-                        Clear
-                    </button>
-                </template>
-            </div>
+                <button type="submit" class="tm-rjb__search-btn">Search jobs</button>
+            </form>
+        </section>
+
+        <div class="tm-rjb__result-bar">
             <p id="tm-rjb-count" class="tm-rjb__count" aria-live="polite">
                 <template if:true={isLoading}>Loading jobs…</template>
                 <template if:false={isLoading}>
                     <template if:false={hasError}>{resultCountLabel}</template>
                 </template>
             </p>
+            <template if:true={hasActiveFilter}>
+                <button type="button" class="tm-rjb__clear" onclick={handleClear}>
+                    Clear search
+                </button>
+            </template>
         </div>
 
         <div id="tm-rjb-results" class="tm-rjb__results">

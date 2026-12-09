@@ -9,6 +9,7 @@ export default class TmRecruitmentJobBoard extends LightningElement {
     @api detailBasePath = 'job-opening';
     @api pageTitle = 'Published Jobs';
     @api pageSubtitle = 'Search open roles by job title and apply.';
+    @api companyName = 'Government of the Future';
 
     @track nameFilter = '';
 
@@ -81,12 +82,22 @@ export default class TmRecruitmentJobBoard extends LightningElement {
         });
     }
 
+    get hasTotal() {
+        return !this.isLoading && !this.hasError && this._allJobs.length > 0;
+    }
+
+    get totalLabel() {
+        const n = this._allJobs.length;
+        return n === 1 ? '1 position' : `${n} positions`;
+    }
+
     get resultCountLabel() {
         const n = this.jobs.length;
-        if (n === 1) {
-            return '1 job';
+        const noun = n === 1 ? 'job' : 'jobs';
+        if (this.hasActiveFilter) {
+            return `Showing ${n} of ${this._allJobs.length} jobs`;
         }
-        return `${n} jobs`;
+        return `${n} ${noun}`;
     }
 
     get hasActiveFilter() {
@@ -119,6 +130,13 @@ export default class TmRecruitmentJobBoard extends LightningElement {
         this._debounceTimer = window.setTimeout(() => {
             this.nameFilter = value;
         }, DEBOUNCE_MS);
+    }
+
+    handleSearchSubmit(event) {
+        event.preventDefault();
+        window.clearTimeout(this._debounceTimer);
+        const input = this.template.querySelector('.tm-rjb__input');
+        this.nameFilter = input ? input.value : this.nameFilter;
     }
 
     handleClear() {
