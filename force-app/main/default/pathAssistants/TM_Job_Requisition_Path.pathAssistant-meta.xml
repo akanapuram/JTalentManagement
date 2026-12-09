@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Job_Requisition__c</entityName>
+    <fieldName>Publishing_Status__c</fieldName>
+    <masterLabel>TM Requisition Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Job_Title__c</fieldNames>
+        <fieldNames>Salary_Range__c</fieldNames>
+        <fieldNames>Hiring_Manager__c</fieldNames>
+        <info>&lt;p&gt;Complete the title, salary range, hiring manager, and description before review.&lt;/p&gt;</info>
+        <picklistValueName>Draft</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Budget__c</fieldNames>
+        <fieldNames>Close_Date__c</fieldNames>
+        <info>&lt;p&gt;Confirm budget and close date with the hiring manager.&lt;/p&gt;</info>
+        <picklistValueName>In Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Close_Date__c</fieldNames>
+        <info>&lt;p&gt;The role is live on the Recruitment Applicant site. Watch incoming applications below.&lt;/p&gt;</info>
+        <picklistValueName>Published</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;No new applications are accepted. Finish open interviews and offers.&lt;/p&gt;</info>
+        <picklistValueName>Closed</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

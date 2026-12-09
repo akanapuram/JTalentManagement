@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Job_Application__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>TM Application Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Source__c</fieldNames>
+        <fieldNames>Submitted_Date__c</fieldNames>
+        <info>&lt;p&gt;Review the cover letter, citizenship answer, and the resume in Files.&lt;/p&gt;</info>
+        <picklistValueName>Submitted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Resume_Notes__c</fieldNames>
+        <info>&lt;p&gt;Record screening notes, then move to Interview or Rejected.&lt;/p&gt;</info>
+        <picklistValueName>Screening</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Schedule interviews from the Interviews related list. Scores roll up automatically.&lt;/p&gt;</info>
+        <picklistValueName>Interview</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Create an offer from the Offers related list and send it for approval.&lt;/p&gt;</info>
+        <picklistValueName>Offer</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Offer accepted. Employment history is created automatically.&lt;/p&gt;</info>
+        <picklistValueName>Hired</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

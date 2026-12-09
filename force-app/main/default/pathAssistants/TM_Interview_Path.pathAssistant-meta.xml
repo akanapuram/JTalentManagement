@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Interview__c</entityName>
+    <fieldName>Outcome__c</fieldName>
+    <masterLabel>TM Interview Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Interviewer__c</fieldNames>
+        <fieldNames>Scheduled_Start__c</fieldNames>
+        <info>&lt;p&gt;Confirm the interviewer and start time.&lt;/p&gt;</info>
+        <picklistValueName>Scheduled</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Score__c</fieldNames>
+        <fieldNames>Weight__c</fieldNames>
+        <fieldNames>Feedback__c</fieldNames>
+        <info>&lt;p&gt;Enter the score, weight, and written feedback.&lt;/p&gt;</info>
+        <picklistValueName>Completed</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Candidate advances to the next stage.&lt;/p&gt;</info>
+        <picklistValueName>Advanced</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

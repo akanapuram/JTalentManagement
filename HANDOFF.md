@@ -25,6 +25,27 @@
 - Scope was **admin user only**: guest, community users, profiles and permission sets were not touched.
 - Admin site login for testing: `/servlet/networks/switch?networkId=0DBfj000005E9Ln&startURL=/s/job-opening?recordId=<id>`
 
+## Internal record pages — 2026-12-09 (Requisition / Application / Interview / Offer)
+- **Layouts:** sectioned (Overview, Compensation/Scoring, Materials/Feedback/Terms, System Information).
+  - AutoNumber Name and formulas/rollups are Readonly; the org's Required fields are kept.
+  - Related lists have useful columns, and Files is added (the resume is visible on Applications).
+  - Offer actions on the layout: Approve Offer, Review Offer.
+- **Compact layouts** `TM_<Object>_Highlights` are assigned on the object (record header fields).
+- **Paths** `TM_<Object>_Path` (master record type) with key fields + guidance:
+  - Requisition → Publishing_Status__c
+  - Application → Status__c
+  - Interview → Outcome__c
+  - Offer → Status__c
+- **Lightning record pages** `TM_<Object>_Record_Page`: highlights, path, Details/Related tabs, sidebar lists.
+  - Requisition sidebar: Applications.
+  - Application sidebar: Interviews + Offers.
+  - Interview and Offer sidebar: related lists.
+  - Activated as **org default (desktop)** on the object View override, and as app default in Talent Management.
+  - Note: admin works in the standard **Talent Recruitment Management** app; the custom Talent Management app isn't visible to the admin profile.
+  - `force:relatedListSingleContainer` needs `parentFieldApiName=<Obj>.Id` + `relatedListApiName=<Rel>__r` here (`childRelationshipName` is rejected).
+- `Job_Application__c.Job_Requisition__c` relationshipLabel fixed: "Job Requisitions" → "Job Applications".
+- After deploying FlexiPages, reload the console tab (record pages are cached).
+
 ## Apply wizard step navigation — 2026-12-09
 - Step indicator in `tmRecruitmentJobDetail` is clickable. Resume / Cover letter / Citizenship are open at any time and show ✓ when complete; **Review is locked until all three are complete**.
 - Continue always advances. Continue on Citizenship (or clicking Review) with something missing goes to the first incomplete step with an error. The progress bar reflects steps completed.

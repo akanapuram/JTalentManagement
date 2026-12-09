@@ -4,7 +4,7 @@
     <deleteConstraint>Restrict</deleteConstraint>
     <label>Job Requisition</label>
     <referenceTo>Job_Requisition__c</referenceTo>
-    <relationshipLabel>Job Requisitions</relationshipLabel>
+    <relationshipLabel>Job Applications</relationshipLabel>
     <relationshipName>JobApplications</relationshipName>
     <required>true</required>
     <trackHistory>false</trackHistory>

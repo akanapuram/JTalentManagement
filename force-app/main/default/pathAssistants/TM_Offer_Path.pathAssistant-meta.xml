@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Offer__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>TM Offer Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Proposed_Title__c</fieldNames>
+        <fieldNames>Proposed_Compensation__c</fieldNames>
+        <fieldNames>Start_Date__c</fieldNames>
+        <info>&lt;p&gt;An approver uses Approve Offer to extend it.&lt;/p&gt;</info>
+        <picklistValueName>Pending Approval</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Expiration_Date__c</fieldNames>
+        <info>&lt;p&gt;Waiting for the candidate to accept or decline before the expiration date.&lt;/p&gt;</info>
+        <picklistValueName>Extended</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Decision_Date__c</fieldNames>
+        <info>&lt;p&gt;Hire conversion runs automatically.&lt;/p&gt;</info>
+        <picklistValueName>Accepted</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>
