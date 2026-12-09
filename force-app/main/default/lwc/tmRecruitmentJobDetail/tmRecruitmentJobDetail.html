@@ -131,28 +131,31 @@
                         </p>
                     </header>
 
-                    <div class="tm-rjd__progress" aria-hidden="true">
-                        <div class="tm-rjd__progress-track">
+                    <div class="tm-rjd__progress">
+                        <div class="tm-rjd__progress-track" aria-hidden="true">
                             <div class="tm-rjd__progress-fill" style={progressStyle}></div>
                         </div>
-                        <ol class="tm-rjd__stepper">
-                            <li class={step1Class}>
-                                <span class="tm-rjd__step-index">1</span>
-                                <span class="tm-rjd__step-label">Resume</span>
-                            </li>
-                            <li class={step2Class}>
-                                <span class="tm-rjd__step-index">2</span>
-                                <span class="tm-rjd__step-label">Cover letter</span>
-                            </li>
-                            <li class={step3Class}>
-                                <span class="tm-rjd__step-index">3</span>
-                                <span class="tm-rjd__step-label">Citizenship</span>
-                            </li>
-                            <li class={step4Class}>
-                                <span class="tm-rjd__step-index">4</span>
-                                <span class="tm-rjd__step-label">Review</span>
-                            </li>
-                        </ol>
+                        <nav aria-label="Application steps">
+                            <ol class="tm-rjd__stepper">
+                                <template for:each={stepItems} for:item="s">
+                                    <li key={s.n} class="tm-rjd__step-item">
+                                        <button
+                                            type="button"
+                                            class={s.cls}
+                                            data-step={s.n}
+                                            aria-current={s.ariaCurrent}
+                                            aria-label={s.ariaLabel}
+                                            title={s.title}
+                                            disabled={s.locked}
+                                            onclick={jumpToStep}
+                                        >
+                                            <span class="tm-rjd__step-index" aria-hidden="true">{s.badge}</span>
+                                            <span class="tm-rjd__step-label" aria-hidden="true">{s.label}</span>
+                                        </button>
+                                    </li>
+                                </template>
+                            </ol>
+                        </nav>
                     </div>
 
                     <template if:true={applyError}>
@@ -363,7 +366,6 @@
                                 type="button"
                                 class="tm-rjd__apply-btn"
                                 onclick={goNext}
-                                disabled={disableStep1Next}
                             >
                                 Continue
                             </button>
@@ -380,7 +382,6 @@
                                 type="button"
                                 class="tm-rjd__apply-btn"
                                 onclick={goNext}
-                                disabled={disableMidNext}
                             >
                                 Continue
                             </button>

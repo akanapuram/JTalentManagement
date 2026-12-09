@@ -25,6 +25,11 @@
 - Scope was **admin user only**: guest, community users, profiles and permission sets were not touched.
 - Admin site login for testing: `/servlet/networks/switch?networkId=0DBfj000005E9Ln&startURL=/s/job-opening?recordId=<id>`
 
+## Apply wizard step navigation — 2026-12-09
+- Step indicator in `tmRecruitmentJobDetail` is clickable. Resume / Cover letter / Citizenship are open at any time and show ✓ when complete; **Review is locked until all three are complete**.
+- Continue always advances. Continue on Citizenship (or clicking Review) with something missing goes to the first incomplete step with an error. The progress bar reflects steps completed.
+- Verified as admin on Policy Advisor (not submitted).
+
 ## Home page redesign — 2026-12-09
 - `tmRecruitmentHome` rebuilt with these sections:
   - Job search card under the banner (shows the live open-position count; submits to `/job-board?q=`)
